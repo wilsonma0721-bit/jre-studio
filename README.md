@@ -1,6 +1,6 @@
 # JRE 研習室
 
-[開啟研習室](https://wilsonma0721-bit.github.io/jre-studio/) · [香港政府新聞公報檢索](https://wilsonma0721-bit.github.io/hk-gov-press/)
+[開啟研習室](https://wilsonma0721-bit.github.io/jre-studio/) · [香港政府新聞公報檢索](https://wilsonma0721-bit.github.io/jre-studio/press/)
 
 香港聯合招聘考試的非官方個人研習工具。八週課程以房屋、照顧、減廢、交通、青年就業、旅遊、融資和數碼共融為題。每週練習讀表、核對來源、撰寫中英文答卷和重寫。模考重新配搭練習題，兩題共用 180 分鐘。字數、提示及自評均供研習，未經官方評分或認可。正式要求以[公務員事務局說明](https://www.csb.gov.hk/tc_chi/recruit/exammat/353.html)為準。
 
