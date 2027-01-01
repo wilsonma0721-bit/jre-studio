@@ -139,7 +139,7 @@ window.newsTask=async(id)=>{
 window.showUpdates=async()=>{
  if(location.hash==='#fresh'&&page!=='fresh')history.replaceState(null,'',location.pathname+location.search)
  else if(page==='fresh'&&location.hash!=='#fresh')history.replaceState(null,'','#fresh')
- if(['topics','fresh','library','home'].includes(page)&&!paths)data('paths').then(x=>{paths=x;attach()}).catch(()=>{})
+ if(['topics','fresh','library','home','cases'].includes(page)&&!paths)data('paths').then(x=>{paths=x;attach()}).catch(()=>{})
  if(page!=='home'&&page!=='fresh')return
  try{
   brief??=await data('brief')

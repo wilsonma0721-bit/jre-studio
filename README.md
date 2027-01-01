@@ -1,8 +1,14 @@
 # JRE 研習室
 
-[研習室](https://jre-wilson.pages.dev/)　·　[時事研習](https://jre-wilson.pages.dev/#fresh)　·　[全年公報庫](https://jre-wilson.pages.dev/press/)　·　[政策文件備份](archive/README.md)　·　[自動更新紀錄](https://github.com/wilsonma0721-bit/jre-studio/actions/workflows/refresh.yml)
+[研習室](https://jre-wilson.pages.dev/)　·　[模擬題與範文](https://jre-wilson.pages.dev/#cases)　·　[時事研習](https://jre-wilson.pages.dev/#fresh)　·　[全年公報庫](https://jre-wilson.pages.dev/press/)　·　[政策文件備份](archive/README.md)　·　[自動更新紀錄](https://github.com/wilsonma0721-bit/jre-studio/actions/workflows/refresh.yml)
 
 香港聯合招聘考試的非官方個人研習工具。八週課程以房屋、照顧、減廢、交通、青年就業、旅遊、融資和數碼共融為題。每週練習讀表、核對來源、撰寫中英文答卷和重寫。模考重新配搭練習題，兩題共用 180 分鐘。字數、提示及自評均供研習，未經官方評分或認可。正式要求以[公務員事務局說明](https://www.csb.gov.hk/tc_chi/recruit/exammat/353.html)為準。
+
+## 六套獨立模擬題
+
+[題庫](https://jre-wilson.pages.dev/#cases)另有六份英文個案和六題中文政策論述。每題有判斷題、取材示例、改句、完整範文、逐段批註和變式題。可從[暴雨預警個案](https://jre-wilson.pages.dev/#cases/1/en/task)開始，寫完再看拆題及範文。中文題的資料卡可自行展開，附公報或審計署原文及備份。模擬機構和英文數據均屬虛構。答卷及筆記存在目前的瀏覽器，請在「覆盤」備份或在題內匯出 Markdown。
+
+題目收錄在 [data/cases.json](data/cases.json)，進入題庫時才讀取。這組題目固定保留，獨立於每日時事更新。請保持現有題目順序，以免個人草稿與題目錯配。發布前會驗證中英文試題、範文及引文對應的公報編號或審計報告頁碼。
 
 ## 每週三小時，怎樣用新資料？
 

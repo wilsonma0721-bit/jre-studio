@@ -10,7 +10,7 @@ def cp(src,target=None):
  else:shutil.copyfile(src,target)
 if __name__=='__main__':
  if out.exists():shutil.rmtree(out)
- for f in ('index.html','.nojekyll','data','current','archive','press/status.json','press/recent.json','press/工具/閱讀快取','press/使用說明.md'):
+ for f in ('index.html','.nojekyll','cases.js','data','current','archive','press/status.json','press/recent.json','press/工具/閱讀快取','press/使用說明.md'):
   cp(f)
  if (root/'fresh.js').exists():cp('fresh.js')
  # The full Markdown archive and the export indices stay versioned in Git.

@@ -1,0 +1,1089 @@
+[
+  {
+    "skill": "看懂分母",
+    "level": "入門",
+    "focus": "把「有接觸」和「有成效」分開",
+    "en": {
+      "topic": "暴雨預警與社區支援",
+      "title": "Getting a warning through",
+      "office": "Emergency Planning Office",
+      "task": "After a flash flood, the Mayor proposed spending the whole preparedness fund on a second round of text messages. Write an internal discussion paper for the Director. Identify two distinct weaknesses in the warning system, assess the proposal and recommend a six-month plan with a test of its effectiveness.",
+      "lead": "A six-month pilot in two districts covered 2,000 registered households. All took part in the same drill. A household counted as acting only if it acknowledged the warning and completed the requested check-in within 30 minutes. Each household appears once.",
+      "table": [
+        [
+          "District",
+          "Registered",
+          "Acknowledged",
+          "Acted"
+        ],
+        [
+          "Hill",
+          "800",
+          "720",
+          "360"
+        ],
+        [
+          "Quay",
+          "1,200",
+          "720",
+          "540"
+        ]
+      ],
+      "b": "A follow-up team interviewed 25 non-respondents at Quay. Some had changed their number. Others shared a phone that was at work. Hill wardens reported that several residents understood the alert but could not find the check-in instructions. No one recorded whether messages had actually been delivered.",
+      "c": "The six-month ceiling is $90,000. Repeat texts for both districts cost $90,000. A contact update and voice-call trial at Quay costs $55,000. Redesigning and testing instructions at Hill costs $30,000. Independent assessment costs $5,000. Each package includes staff time. Existing wardens cannot take on new duties.",
+      "quiz": [
+        "兩區各有 720 戶確認，哪區的整體行動率較高？",
+        "山區高 30 個百分點",
+        "碼頭區高 25 個百分點",
+        "兩區相同，均為 45%",
+        2,
+        "360 ÷ 800 與 540 ÷ 1,200 都是 45%。30 個百分點是確認率的差距，25 個百分點是已確認者中行動比例的差距。分母寫在哪裏，結論就跟着變。"
+      ],
+      "plan": [
+        "登記 → 確認 → 行動。分別寫出在哪一個箭嘴失去最多人。",
+        "把「沒有確認」直接寫成「沒有收到」會把推測當成紀錄。",
+        "用兩句英文向主管交代，為何同一個 45% 要用兩個方法改善。"
+      ],
+      "fix": [
+        "Both districts need more reminders because only 45% acted.",
+        "At Quay, 480 households did not acknowledge the alert. A second text to an obsolete number would miss the same household twice.",
+        "先收窄到一區，再解釋方案在哪一步失效。用 would 保留條件。"
+      ],
+      "transfer": [
+        "假如新紀錄顯示九成未確認戶其實收到了訊息，你會刪去哪個推論？",
+        "刪去「接觸不到是主因」。先對照確認步驟是否太繁複，仍可保留更新失效號碼的小規模安排。"
+      ],
+      "modelTitle": "Improving the response to flood alerts",
+      "paras": [
+        [
+          "Decision sought",
+          "I recommend that we decline the citywide repeat-text proposal for this funding round. We should use the $90,000 to test a second contact channel at Quay, simplify the action requested at Hill and commission a common evaluation. The two districts achieved exactly the same final result through quite different routes.",
+          "先答主管的撥款問題。最後一句製造閱讀需要，下一段必須解釋哪裏不同。"
+        ],
+        [
+          "The gap before acknowledgement",
+          "In both districts, 45% of registered households acted on time. At Quay, only 720 of 1,200 households acknowledged the warning, compared with 720 of 800 at Hill. Those identical counts represent 60% and 90% respectively. Of the 660 Quay households that did not complete the task in time, 480 had not even acknowledged the alert. A clearer final instruction alone would leave much of this problem untouched.",
+          "660 是 1,200 減 540。用這個總缺口定位優先處理哪一步。"
+        ],
+        [
+          "What the evidence cannot tell us",
+          "An acknowledgement is not a delivery receipt. The interviews suggest that some contact details were obsolete, but a sample of 25 cannot establish how common that problem was. A reminder could help someone who put a message aside. It would be of little use if both messages went to the same old number.",
+          "先承認重發短訊有用的情況，才指出它的限制。這比一句「成效不彰」更有說服力。"
+        ],
+        [
+          "A different problem at Hill",
+          "Of the 720 households that acknowledged at Hill, only 360 completed the check-in, against 540 at Quay. The difference is 25 percentage points among those who acknowledged. The wardens’ observations give us a reason to test a shorter instruction. They do not show that every late response arose from confusion.",
+          "among those who acknowledged 鎖定分母。百分點用於比較兩個比例。"
+        ],
+        [
+          "Delivery and cost",
+          "For $55,000, the Quay team should invite households to verify a primary number and nominate a voice contact with that person’s consent. At Hill, the $30,000 design team should put the requested action and deadline on the first screen and test the wording with residents. Both contracts should assign the work to the funded teams, leaving existing wardens available for emergencies.",
+          "逐一對應經費、執行者及人手限制。提出備用聯絡人時，加上同意安排。"
+        ],
+        [
+          "Review",
+          "Reserve $5,000 for the assessor. In the next drill, randomly phase in each change within its district, keeping the existing warning for everyone. Compare timely check-ins per registered household between early and later groups. Also record failed deliveries and the time from acknowledgement to action. At month six, expand only the changes that improve timely completion without widening the gap for households sharing a phone.",
+          "同區分批推行，避免把地區差異當成政策效果。最後加一項不能犧牲的公平條件。"
+        ]
+      ],
+      "lesson": [
+        "寫清楚比較的分母",
+        "Of the 720 households that acknowledged the alert at Hill, 360 completed the check-in.",
+        "Of the 450 holds assigned to lockers at Central, 270 were collected.",
+        "用 Of the … that … 先界定母體。把 720 換成 800，意思便由「確認後行動」變成「所有登記戶中行動」。百分比不同，兩句都可以準確。"
+      ]
+    },
+    "zh": {
+      "topic": "青年宿舍與配對儲蓄",
+      "title": "宿舍住得滿，青年就能儲到錢嗎？",
+      "task": "有人建議政府為青年宿舍租戶提供一對一配對儲蓄，租戶每月存入最多五百元，政府提供等額資助，為期一年，款項只可在遷出時用作租屋按金或進修。試分析利弊並表明立場。若支持，請提出保障公平和公帑效益的辦法。若反對，請建議其他協助青年離宿自立的措施。",
+      "sources": [
+        [
+          "P2026112500228",
+          "立法會書面答覆 · 2026 年 11 月 25 日",
+          "截至 2026 年 9 月底，七間營運中青年宿舍的房間入住率平均約九成，計算撇除一般租戶流轉。",
+          "可說房間使用情況，不能由此推算租戶每月可儲蓄多少。",
+          "https://www.info.gov.hk/gia/general/202611/25/P2026112500228.htm"
+        ],
+        [
+          "c86ch08sum#1",
+          "審計署第 86 號第 8 章摘要 · 第 1 頁",
+          "計劃目的包括讓在職青年有自己的居住空間，並累積儲蓄以實現發展目標。部分項目當時尚在籌建。",
+          "把積蓄列為成效指標。興建中的宿位不應當作現成供應。",
+          "https://www.aud.gov.hk/pdf_ca/c86ch08sum.pdf#page=1"
+        ]
+      ],
+      "quiz": [
+        "哪一項最能檢驗配對儲蓄是否帶來額外儲蓄？",
+        "比較條件相近的兩組青年，扣除資助後的淨資產變化",
+        "統計幾多人存足五百元",
+        "比較宿舍入住率",
+        0,
+        "若青年把原有銀行存款搬到配對戶口，戶口餘額雖增，總積蓄卻不變。還要留意青年是否借錢供款。"
+      ],
+      "plan": [
+        "先寫清楚政府想改變誰的行為。",
+        "試算每人最多獲六千元，再問哪一類租戶最難取得這筆錢。",
+        "替支持普惠配對的一方寫一句最強理據，再回應行政成本。"
+      ],
+      "fix": [
+        "入住率達九成，證明計劃有效，宜全面推行。",
+        "九成入住率反映房間有人使用。離宿時能否支付按金，仍要看租戶扣除負債後的可用積蓄。",
+        "把居住需求與經濟自立分開，避免一個數字回答兩條問題。"
+      ],
+      "transfer": [
+        "若調查顯示最缺錢的青年主要困難是短期墊付，還值得配對一年嗎？",
+        "改以可分期償還的按金周轉安排作比較，交代壞帳風險及困難豁免。"
+      ],
+      "modelTitle": "把第一筆按金留給最難起步的人",
+      "paras": [
+        [
+          "表明取態",
+          "一名每月能儲五百元的租戶，一年後可多得六千元。另一名剛轉工、每月只能儲五十元的租戶，同期只得六百元。兩人面對的租屋按金未必相差十倍。我支持在青年宿舍試行配對儲蓄，但主張把較多資助放在首筆儲蓄，並容許收入不穩的青年暫停供款。",
+          "用題設造兩個極端例子。算式帶出分配問題，立場便有具體修改方向。"
+        ],
+        [
+          "先問政策目的",
+          "審計署就政府資助興建的青年宿舍所作的報告提到，協助青年累積儲蓄是計劃目的之一。政府在二〇二六年十一月答覆立法會時指出，當年九月底七間營運中宿舍的房間入住率平均約九成。這個比例能說明宿舍的使用情況，卻回答不了青年遷出時能否支付按金。若當局有意在房屋支援上再花一筆公帑，便應以離宿後的處境作判斷。",
+          "施政目的與現有數字各有用途，第二份資料刻意用來限定結論。"
+        ],
+        [
+          "說清好處",
+          "配對安排把遙遠的搬遷開支變成每月看得見的目標。對剛開始有穩定收入、尚未養成儲蓄習慣的青年，每存一筆便能看見按金缺口收窄，較有動機在出糧時預先留起款項。容許用於進修，也讓已有住處的租戶有機會提升日後的收入。",
+          "具體寫出獎勵如何改變出糧當日的選擇。"
+        ],
+        [
+          "處理反方",
+          "劃一比例的好處是規則簡單，也毋須逐戶審查家庭開支。可是，若把有能力存足上限的租戶視為最成功的個案，政府可能只是補貼本來已有儲蓄的人。更值得擔心的是，租戶為免錯失配對款，在收入中斷時借錢供款，結果背負的利息抵銷所得。",
+          "承認原案的行政優勢。指出兩種不同的失效方式，分別涉及公帑和租戶。"
+        ],
+        [
+          "落實改動",
+          "民政及青年事務局可邀請不同租金水平的宿舍試行一年。每月首一百元按一比二配對，其後四百元每元配對七角半，每月公帑上限仍是五百元。租戶可自行停供，已累積的配對款不會因此被沒收。離宿時由營辦機構核對租約或學費單，直接向收款方支付，另設覆核程序處理不獲接納的證明。",
+          "二百元加三百元剛好守住原上限，亦毋須另設入息審查。"
+        ],
+        [
+          "驗收與退出",
+          "若申請超額，可在合資格且自願參與的青年中抽籤，並在徵得同意後，比較獲選與未獲選者一年間扣除資助後的淨資產變化，以及離宿半年內能否維持穩定住所。若原先儲蓄最少的一群仍然難以參與，便應把新增資源改用於按金周轉，讓有迫切需要的青年先跨過租屋門檻。",
+          "比較兩組時額外扣除公帑，避免補貼本身被當成新增儲蓄。"
+        ]
+      ],
+      "lesson": [
+        "青年宿舍平均入住率約九成",
+        "宿舍已接觸一批在職青年。若經營者可在租期內定期接觸租戶，便有條件試行小額配對，並跟進離舍時的儲蓄。",
+        "高入住率說明宿舍有人使用。政府若要另撥儲蓄補貼，仍應先了解有多少租戶因欠缺按金而未能遷出。",
+        "兩段都沒有把入住率當作儲蓄成果。支持者用它討論執行渠道，保留者用它指出尚欠的證據。"
+      ]
+    }
+  },
+  {
+    "skill": "辨別瓶頸",
+    "level": "入門",
+    "focus": "從一個服務流程找出最值得改的一步",
+    "en": {
+      "topic": "圖書館夜間取書",
+      "title": "A queue behind a full locker",
+      "office": "Library Services Division",
+      "task": "The chair of the library board wants to double the number of lockers at Central. Draft an internal discussion paper for the Director. Explain why users still wait for books, compare the expansion with a change to the collection rules, and propose a fair pilot within the available budget.",
+      "lead": "The two branches recorded all holds assigned to lockers in April. Each hold occupied one compartment until collection or expiry. Collections are a subset of assignments. For this exercise, each month has 30 days and there are no holds carried into or out of the month.",
+      "table": [
+        [
+          "Branch",
+          "Lockers",
+          "Assigned",
+          "Collected",
+          "Expired"
+        ],
+        [
+          "Central",
+          "60",
+          "450",
+          "270",
+          "180"
+        ],
+        [
+          "Garden",
+          "40",
+          "400",
+          "360",
+          "40"
+        ]
+      ],
+      "b": "Central keeps books for four days and sends one email. An expired hold uses all four days. Garden allows two days, sends a reminder and offers staffed collection on request. Garden is next to a railway station. Central serves a hospital where many staff work rotating shifts.",
+      "c": "The pilot has $48,000 for three months. An extra bank of 60 lockers at Central costs $48,000 to lease. Reminders cost $8,000 and a staffed evening collection desk costs $30,000. Existing staff can change expiry rules and record waiting times at no extra cost. No books may be left unattended outside the lockers.",
+      "quiz": [
+        "若把中央館逾期預約的佔用期由四天縮至兩天，在原有 180 宗仍逾期的假設下，可騰出多少格日？",
+        "360 格日",
+        "720 格日",
+        "360 次成功取書",
+        0,
+        "180 ×（4 − 2）＝360 格日。格日是容量單位，未知道下一位何時來取書，不能換算成 360 次取書。"
+      ],
+      "plan": [
+        "分別計算每格每月成功取書數和逾期預約佔用的容量。",
+        "另一間圖書館的交通更方便。只看兩館差距，不能斷定兩天期限最有效。",
+        "替輪班讀者保留一條可行的例外途徑，然後寫出副作用。"
+      ],
+      "fix": [
+        "Garden proves that a two-day limit will solve the problem.",
+        "Garden combines a shorter window with reminders and easier access. Testing reminders first would help isolate their effect at Central.",
+        "先分拆同時改變的因素，再提出可以驗證的次序。"
+      ],
+      "transfer": [
+        "若加提醒後逾期大減，但等候仍長，下一筆錢應先花在哪裏？",
+        "先量度預約至書本送達分館，以及到館至入櫃的兩段時間。若書本未送達，增加櫃位也幫不上忙。"
+      ],
+      "modelTitle": "Improving after-hours book collection at Central",
+      "paras": [
+        [
+          "Recommendation",
+          "I seek approval for a three-month trial of reminders and assisted evening collection at Central, costing $38,000. I would defer the proposed lease. The board needs to know whether the existing lockers are full of books that readers will collect or of books waiting to be returned to the queue.",
+          "第一段把「櫃滿」改寫成主管可以調查的兩種狀況。"
+        ],
+        [
+          "The cost of an expired hold",
+          "Central recorded 270 collections from 450 assignments, a collection rate of 60%. Garden achieved 90%. A Central locker delivered only 4.5 collections during April, against nine at Garden. The larger branch therefore delivered fewer successful collections even in absolute terms.",
+          "先算成功率，再換成每格產出。兩項比較各有用途。"
+        ],
+        [
+          "Where capacity goes",
+          "Central’s 180 expired holds occupied 720 of the 1,800 compartment-days available in April. Cutting their stay to two days would have freed 360 compartment-days if the same holds had expired. We cannot promise 360 additional collections. Books take time to transfer, and a shorter deadline could cause readers who currently collect on day three to miss out.",
+          "用 if 和 could 提醒讀者，推算是假設下的容量變化。"
+        ],
+        [
+          "An alternative to the lease",
+          "The lease would give readers more places to collect books without changing their routines. That advantage matters to hospital staff. It would also use the entire budget and leave the causes of expiry untouched. Garden offers reminders, a staffed alternative and a convenient location. Its results do not establish that a shorter deadline alone would work here.",
+          "把對方最合理的好處寫出來，再比較機會成本。"
+        ],
+        [
+          "A staged trial",
+          "In month one, retain four days and randomly offer half of Central’s readers a reminder before expiry. This costs $8,000. In months two and three, send reminders to everyone and offer a two-day default to a randomly selected group. Readers in that group may request four days or transfer the book to the evening desk before expiry. The desk will cost $30,000. Staff must log each transfer and keep the books behind the counter. Leave $10,000 uncommitted.",
+          "不一定要用盡預算。第二階段量度的是整套彈性安排，不能把成效全歸於縮短期限。"
+        ],
+        [
+          "Decision after month three",
+          "The branch manager should compare the time from reservation to collection, including the share never collected, across the assigned groups. Report separately on shift workers who volunteer that information. If the queue persists despite fewer expiries, measure how long books wait at the branch for a free locker before reopening the lease proposal.",
+          "把未成功取書者保留在報告內，避免只看成功者而低估問題。"
+        ]
+      ],
+      "lesson": [
+        "說明估算要成立的條件",
+        "A two-day limit would have freed 360 compartment-days if the same 180 holds had expired.",
+        "A reminder would have saved 20 visits if each of the 20 families had avoided one trip.",
+        "兩句都談過去未發生的安排。would have 加過去分詞寫估計結果，if 加 had 及過去分詞交代假設。第二句的家庭和次數純屬假設。"
+      ]
+    },
+    "zh": {
+      "topic": "公眾泳池的預約名額",
+      "title": "買票更快，是否等於更容易入場？",
+      "task": "有人建議暑假期間，全港公眾泳池每逢周末劃出七成入場名額，供市民提前七天在網上預約，其餘留給即場人士。試分析有關建議的利弊並表明立場。請說明如何處理失約及公平使用問題，或提出其他縮短輪候時間的方法。",
+      "sources": [
+        [
+          "P2026110400199",
+          "立法會書面答覆 · 2026 年 11 月 4 日",
+          "政府表示，康文署自 2024 年 9 月 30 日起在全港公眾泳池提供多種電子繳費選擇，入場人士也可使用現金。",
+          "付款方式影響交易時間。用它推論暑假有多少空位，便混淆了兩個環節。",
+          "https://www.info.gov.hk/gia/general/202611/04/P2026110400199.htm"
+        ],
+        [
+          "c85ch04#8",
+          "審計署第 85 號第 4 章 · PDF 第 8 頁",
+          "就 2024 年的 401 場水運會，審計署指出只有 20 場的入場數在相關報告獲準確匯報。場館對部分入口的點算方法有差異。",
+          "這項歷史發現針對水運會。可借來要求統一點算，不能套用在日常泳客身上。",
+          "https://www.aud.gov.hk/pdf_ca/c85ch04.pdf#page=8"
+        ]
+      ],
+      "quiz": [
+        "要判斷預約會否縮短輪候，最先要補甚麼數據？",
+        "全港全年收入",
+        "分場館、時段的在場人數、輪候時間和因額滿離開的人數",
+        "使用電子付款的總人數",
+        1,
+        "每日總數相同，早上集中到達與全日陸續到達的輪候可以相差很遠。還要計算沒有排到入場的人。"
+      ],
+      "plan": [
+        "先把長龍分成等候繳費與等候空位。",
+        "寫一個人已預約卻沒有到場時，現場泳客會遇到甚麼情形。",
+        "把「照顧不同人士」寫成可操作的釋位規則。"
+      ],
+      "fix": [
+        "泳池已有多種電子支付，全港實行網上預約自然可行。",
+        "電子支付有助縮短交易時間。若長龍源於場內額滿，預約只能改變等候地點，除非同時把空缺及時交回輪候者。",
+        "問新工具究竟改變了哪一個限制。"
+      ],
+      "transfer": [
+        "假如只在兩個熱門場館試行，反對的理由還剩哪些？",
+        "全港劃一的問題減輕了，網上搶位、冒名及即場配額不足仍須處理。可以改為有條件支持。"
+      ],
+      "modelTitle": "讓泳客少白走一趟",
+      "paras": [
+        [
+          "引入判準",
+          "一家人帶着孩子轉兩程車到泳池，才發現名額已滿。若能事先知道何時可以入場，確可省卻一番奔波。因此我支持在需求殷切的泳池試行預約，但反對全港劃一把周末七成名額交給網上預約者。判斷安排好壞，應看市民能否在合適的時間使用泳池，以及未能預約的人要付出多少代價。",
+          "開首選一個真實可想像的麻煩，交代支持目的、反對比例的原因。"
+        ],
+        [
+          "找出長龍成因",
+          "排在泳池外的兩條長龍，背後的成因可以完全不同。康文署已在公眾泳池提供多種電子繳費選擇，若櫃位處理需時，改善入閘流程便有幫助。若場內已達可容納人數，提早七天登記只會把部分輪候搬到網上。它能讓家庭預先安排行程，卻不會憑空增加泳道。",
+          "把政府資料放在解釋流程的一段。沒有聲稱電子支付已縮短多少分鐘。"
+        ],
+        [
+          "指出分配代價",
+          "固定上班的人可提早安排假日，輪班僱員可能到周末前夕才知道能否休息。當七成名額早已分派，後者即使願意到場等候，也只能爭取餘下三成。另一方面，若預約毋須付出代價，市民可能先取名額再看天氣決定是否赴約。屆時場外有人排隊，場內卻可能有預留而無人使用的位置。",
+          "寫出兩種人的時間限制，繼而解釋名額閒置的誘因。"
+        ],
+        [
+          "提出替代辦法",
+          "康文署可先選兩個周末經常額滿的場館，把三成名額供預約，其餘留給現場泳客。預約者可經網頁或電話登記，到場前一日收到提示，並可按一下取消。逾指定入場時間十五分鐘仍未報到，名額便順序交予即場輪候者。若因場館臨時關閉而未能入場，應直接取消該次紀錄，以免錯罰泳客。",
+          "三成和十五分鐘是作者建議，並非現行安排。規則同時交代何時、由誰、給誰。"
+        ],
+        [
+          "證據與修正",
+          "審計署曾指出，二〇二四年水運會的入場人數匯報並不準確。這項發現不能證明一般泳客的數字同樣失準，卻提醒當局，若職員從不同入口放行，必須用同一方法記錄進出人數。否則即使網頁列出尚有名額，市民也未必能夠入場。",
+          "用歷史案例引出設計要求，不借用它誇大當前問題。"
+        ],
+        [
+          "如何決定擴展",
+          "一個暑假後，當局應選取天氣和開放時段相近的周末，比較試點及同類場館的即場輪候時間、額滿離場人數和失約後重新使用的名額。若預約者受惠，但即場泳客等候更久而總入場量沒有改善，便應調低預約比例，改以即時公布餘額和預計輪候時間為主。",
+          "預先交代甚麼結果會改變立場，讓試行有實際決策用途。"
+        ]
+      ],
+      "lesson": [
+        "泳池已提供電子及現金繳費",
+        "現時入場可用不同方式付款，試行預約時可保留到場付款，讓沒有電子支付工具的人也能參加。",
+        "既然現時泳客可以帶現金到場，若大部分名額須經網上平台預訂，部分人便可能在付款前已失去機會。",
+        "沿着「預約、到場、繳費」逐步檢查。電子付款是其中一步，不能憑此推斷所有人都能網上預約。"
+      ]
+    }
+  },
+  {
+    "skill": "比較方案",
+    "level": "進階",
+    "focus": "用同一把尺衡量成本與公平",
+    "en": {
+      "topic": "學生交通津貼審批",
+      "title": "Faster decisions on travel grants",
+      "office": "Student Support Unit",
+      "task": "Your department must clear a backlog before the school term. In an internal discussion paper, advise the Director whether to approve the vendor’s automatic rejection rule. Quantify the workload, propose a plan within the deadline and explain how to protect applicants from avoidable errors.",
+      "lead": "The table covers every outstanding application today. No further cases will arrive during the next ten working days. Cases are mutually exclusive. The times include recording a decision. Every eligible case must receive a decision within ten working days.",
+      "table": [
+        [
+          "File status",
+          "Cases",
+          "Review minutes per case"
+        ],
+        [
+          "Complete, no flag",
+          "600",
+          "6"
+        ],
+        [
+          "One missing document",
+          "240",
+          "15"
+        ],
+        [
+          "Identity mismatch",
+          "160",
+          "30"
+        ]
+      ],
+      "b": "The unit has 160 productive officer-hours. The vendor offers a rule that rejects all incomplete files immediately. A random review of 60 incomplete files last year found that 45 applicants supplied the document when called. Some families share an email address. A mismatch can result from a different spelling of a name.",
+      "c": "For $6,000, clerks can contact all 240 applicants by telephone or post and organise their documents by day six. Review time for each of these files then falls to eight minutes, whether or not the family responds. Up to 20 additional officer-hours are available at $400 per hour. The total budget is $12,000. Only officers may decide cases.",
+      "quiz": [
+        "聘用文員後，仍要購買多少小時的額外主任工時才可完成全部審批？",
+        "12 小時",
+        "15 小時",
+        "20 小時",
+        0,
+        "600 × 6 ÷ 60 ＝ 60。240 × 8 ÷ 60 ＝ 32。160 × 30 ÷ 60 ＝ 80。合共 172 小時，減原有 160 小時，尚欠 12 小時。15 是餘款可買的上限。"
+      ],
+      "plan": [
+        "把分鐘全部化成小時，分開計算未改善和改善後的工作量。",
+        "文員可聯絡申請人，沒有權力批出津貼。寫清楚角色。",
+        "找出人手總數足夠但仍可能逾期的原因，設置中段檢查。"
+      ],
+      "fix": [
+        "We can clear the queue by giving clerks the simple cases.",
+        "Clerks can assemble the evidence. Only officers should decide whether each applicant qualifies.",
+        "英文的動詞決定誰在行使權力，assemble 和 decide 不可混用。"
+      ],
+      "transfer": [
+        "若文員延至第九天才交件，能否單憑總工時保證準時完成？",
+        "不能。還要查最後兩天的可用工時和每天交件量，要求逐批交件並預留後段的主任工時。"
+      ],
+      "modelTitle": "Clearing the travel grant backlog",
+      "paras": [
+        [
+          "Decision",
+          "I recommend rejecting the vendor’s rule and buying clerical assistance plus 12 hours of officer time. The package costs $10,800 and can clear all 1,000 applications within ten working days, provided that officers reserve time for files returned late in the period.",
+          "先交代決定、成本、範圍和關鍵條件，主管讀第一段已能掌握風險。"
+        ],
+        [
+          "Why the shortcut is attractive",
+          "Complete files require 60 officer-hours. Incomplete files require a further 60, and identity mismatches require 80. We face a 40-hour shortfall against the 160 hours available. Automatic rejection would remove 60 hours of work and leave a margin of 20 hours. Even purchasing the full 20 hours of overtime without changing the process would still leave us short.",
+          "替反方完成最有力的計算，然後才論公平。"
+        ],
+        [
+          "Why we should decline",
+          "A missing document is evidence of an incomplete file, not a finding of ineligibility. In last year’s sample, 45 of 60 applicants supplied the document after a call. This cannot tell us how many current applicants qualify. It does show that immediate rejection could deny a decision on the merits to families able to remedy the omission. Appeals would then move work beyond our deadline rather than resolve it.",
+          "補件不等於合資格。把舊樣本用作辨認風險，不預測今年的批准量。"
+        ],
+        [
+          "A feasible timetable",
+          "The $6,000 clerical package reduces the incomplete group to 32 officer-hours. Total demand falls to 172 hours. The additional 12 hours cost $4,800. With an even distribution of regular hours, officers could spend the first six days completing the 60 hours of straightforward work and 36 hours of identity checks. That leaves 44 hours of checks and 32 hours of document reviews for the last four days, covered by 64 regular hours and 12 extra hours.",
+          "把可行性落到每日次序。後四天需要 76 小時，恰好有 76 小時，緩衝有限。"
+        ],
+        [
+          "Safeguards",
+          "Clerks should contact families individually, avoid disclosing financial details in shared inboxes and pass completed files to officers in daily batches. Officers should compare spelling differences against the original records and record reasons before refusing assistance. Each refusal should explain how the applicant can seek a review.",
+          "用 individually、daily batches 等詞把私隱和交接要求寫進操作。"
+        ],
+        [
+          "Control points",
+          "On days four and six, the supervisor should compare hours of work outstanding with the roster. The remaining $1,200 would buy three more hours if needed. Any larger forecast gap should go to the Director that day for a temporary reassignment. After the term starts, report late decisions and reversals by file type, including refusals later found to be incorrect.",
+          "明示預備金的能力邊界，超出時由誰處理。"
+        ]
+      ],
+      "lesson": [
+        "把人手缺口說清楚",
+        "The unit faces a shortfall of 40 officer-hours against the 160 hours available.",
+        "The two projects require 12 crew weeks, leaving a shortfall of one week against the current limit.",
+        "shortfall 指需求超出供應的部分。若工時由 200 減至 172，節省了 28 小時，尚欠的卻是 12 小時。留心兩個動詞指向哪一個比較。"
+      ]
+    },
+    "zh": {
+      "topic": "渡輪碼頭的商業用途",
+      "title": "開辦市集能否紓緩加價壓力？",
+      "task": "有意見建議簡化渡輪碼頭周末市集的審批程序，讓營辦商出租部分候船區，以租金收入補貼航線。試從乘客、營辦商和社區的角度評估建議，並說明是否支持。請就如何保障服務質素，或增加其他非票務收入提出具體建議。",
+      "sources": [
+        [
+          "P2026120900280",
+          "立法會書面答覆 · 2026 年 12 月 9 日",
+          "運輸署在 2026 年 6 月成立跨部門專責小組。答覆當日提到已處理三宗非票務收入申請，涉及廣告牌或碼頭天台空間。",
+          "可引出跨部門協調及替代場地。三宗申請並非三個市集，更不等於已有盈利。",
+          "https://www.info.gov.hk/gia/general/202612/09/P2026120900280.htm"
+        ],
+        [
+          "c86ch05sum#2",
+          "審計署第 86 號第 5 章摘要 · 第 2 頁",
+          "審計署審查 2020–21 至 2024–25 年度的 15 個定期監測調查，其中 7 個觀察到部分預定航班脫班，2 個觀察到擁擠排隊。",
+          "調查次數與航班數不同。只可用作提示應監察的風險，不能證明市集導致問題。",
+          "https://www.aud.gov.hk/pdf_ca/c86ch05sum.pdf#page=2"
+        ]
+      ],
+      "quiz": [
+        "「七個調查發現部分航班脫班」能支持哪一句？",
+        "約四成七航班脫班",
+        "碼頭活動必然導致延誤",
+        "評估新用途時應把候船秩序及班次表現納入監察",
+        2,
+        "分母是 15 個調查。原資料沒有把舉辦市集與沒有市集的日子作配對，不能推斷因果。"
+      ],
+      "plan": [
+        "把「簡化審批」和「出租候船區」分成兩個可獨立表態的決定。",
+        "由租金扣起清潔、保安和復原費，才談補貼。",
+        "找一個不佔用乘客通道的替代方案，按相同成本準則比較。"
+      ],
+      "fix": [
+        "商業活動增加收入，船費便可下降。",
+        "若扣除保安和清潔費後仍有盈餘，並透過協議把部分盈餘用於航線營運，租金才有機會紓緩加價壓力。",
+        "在收入和票價之間補回淨額和用途兩個條件。"
+      ],
+      "transfer": [
+        "假如碼頭有獨立入口的空置天台，應否改變立場？",
+        "通道擠迫的反對理據減弱。仍須核實上落人流、無障礙通道、結構限制及營運淨收益。"
+      ],
+      "modelTitle": "讓碼頭增加收入，也讓乘客如常登船",
+      "paras": [
+        [
+          "分拆決定",
+          "渡輪碼頭最有商業價值的時段，往往也是乘客最需要空間的時候。我贊成為低風險的商業活動設立簡化審批程序，但反對把正在使用的候船區列為周末市集的常規場地。政府應先開放與登船人流分隔的地方，並要求營辦商交代收入如何用於航線服務。",
+          "兩個動詞分開回應。讀者可以清楚知道哪些部分獲得支持。"
+        ],
+        [
+          "利益如何產生",
+          "碼頭本已有固定人流。小商戶若能按日租用攤位，可先試銷產品，省去長租店舖的負擔。營辦商亦可把部分固定開支分攤到票務以外的業務。對需要每天乘船的居民來說，若航線因而較有條件維持班次，所得的好處比偶爾逛市集更為實在。",
+          "先說商戶和營辦商，再回到居民最關心的班次。"
+        ],
+        [
+          "誰承擔隱藏成本",
+          "問題在於，候船區平日看似空置，遇上航班延誤，便要容納兩班船的乘客。攤檔一旦搭好，職員難以在幾分鐘內騰出空間。審計署審查十五個定期監測調查時，其中兩個曾觀察到擁擠排隊。這不能歸咎於市集，卻足以提醒當局，審批用途時要看延誤期間的人流，不能只看平日平均數。",
+          "先寫擠迫機制，再用歷史觀察提示風險，明確排除錯誤歸因。"
+        ],
+        [
+          "可行的替代場地",
+          "運輸署已成立跨部門專責小組，二〇二六年十二月的政府答覆亦提到涉及廣告牌或碼頭天台空間的申請。當局可由這個小組提供一張場地清單，列明哪些位置可作廣告、哪些位置在符合承重和出入要求後可供短期活動。對採用已核准布局的重複申請，只須申報日期和變動項目，讓部門集中審核新增風險。",
+          "從現有組織找負責人，省去空泛的「另設小組」。"
+        ],
+        [
+          "保留社區利益",
+          "即使攤位與候船區分開，活動仍可能把噪音和垃圾帶到附近屋苑。營辦商須訂明收市時間，預留散場通道，並按實際需要安排清潔。若地點難以分流，可改租廣告位置。廣告的租金或許較低，但毋須頻繁搭拆，也較少干擾登船，應按扣除額外費用後的收益比較。",
+          "替代方案也要面對同一成本測試。"
+        ],
+        [
+          "決定去留",
+          "試辦半年後，運輸署應公布每個試點的淨收益、撥回航線的金額，以及活動日與相近非活動日的候船時間。若活動屢次妨礙乘客登船，即使租金可觀，也應暫停該處的市集。維持可靠的渡輪服務，本來就是開拓這筆收入的理由。",
+          "收結重申政策目的，並明確指出何種情況下收益不能抵銷代價。"
+        ]
+      ],
+      "lesson": [
+        "十五個監測調查中有兩個觀察到擁擠排隊",
+        "正因擁擠曾經出現，簡化審批可先限於不佔用候船區的天台空間，讓有條件的碼頭較早取得收入。",
+        "既然有調查記錄到擁擠，便不宜只按場地面積批出市集。應先模擬繁忙時段的排隊和疏散路線。",
+        "「兩個調查」不能改寫成「兩個碼頭」，也不能推算乘客碰上擠迫的機率。兩段分別收窄場地和補上審批條件。"
+      ]
+    }
+  },
+  {
+    "skill": "解讀試驗",
+    "level": "進階",
+    "focus": "用對照組檢查初步結論",
+    "en": {
+      "topic": "夜間接駁巴士",
+      "title": "Should the night bus go citywide?",
+      "office": "District Mobility Office",
+      "task": "A councillor wants the trial night bus extended to all districts because ridership rose sharply in East. Prepare an internal discussion paper for the Commissioner. Estimate the additional use associated with the trial, assess value for money and advise how the next round should be designed.",
+      "lead": "Each period comprised four consecutive weekends. Counts are passenger boardings across the whole local night network, including the trial route. East added a feeder to its main interchange. West made no service change. Both districts hosted a city festival during the second period.",
+      "table": [
+        [
+          "District",
+          "Before",
+          "During",
+          "Added cost"
+        ],
+        [
+          "East",
+          "4,000",
+          "5,400",
+          "$28,000"
+        ],
+        [
+          "West",
+          "3,000",
+          "3,750",
+          "$0"
+        ]
+      ],
+      "b": "A festival venue opened next to the East terminus. In a survey of 100 riders boarding the new feeder, 44 said they would otherwise have taken another local night bus, 36 a taxi and 20 would have stayed home. The survey covered one Friday between 10 and 11 pm. Drivers reported overcrowding on the last departure at 1 am but empty early runs.",
+      "c": "The city normally pays no more than $50 per additional network boarding. The next four-weekend budget is $30,000. Repeating the trial costs $28,000. Moving an early departure to the final hour is cost-neutral. Counts at each stop and a survey covering every departure would cost a further $2,000. The Commissioner may approve a justified exception to the benchmark.",
+      "quiz": [
+        "假如東區沒有試驗也會按西區的相同百分比增長，試驗期每一個額外登車人次要花多少？",
+        "20 元",
+        "約 43 元",
+        "70 元",
+        2,
+        "西區增長 25%。東區的假設基線為 4,000 × 1.25＝5,000，額外 400 人次。28,000 ÷ 400＝70。若用相同絕對增幅會得另一估算，這正是題目要測的敏感度。"
+      ],
+      "plan": [
+        "先試「同比例增長」，再試「同樣多了 750 人次」。",
+        "問卷裡的轉乘客已可能反映在全網數據，毋須再機械地扣除 44%。",
+        "向主管解釋兩套合理算法為何得出相反的撥款結論。"
+      ],
+      "fix": [
+        "The service attracted 1,400 extra users at $20 each.",
+        "East recorded 1,400 more boardings. If East had grown at West’s rate, only 400 boardings would remain above that benchmark.",
+        "將 users 換成 boardings，再加 if 交代未知的反事實。"
+      ],
+      "transfer": [
+        "若第二輪東區增加 650 人次，對照區同期沒有增長，計入調查費後是否過關？",
+        "30,000 ÷ 650 約為 46.15 元，低於參考值。仍須檢查節慶、班次及受訪者分布，才建議擴展。"
+      ],
+      "modelTitle": "A second test of the East night feeder",
+      "paras": [
+        [
+          "Advice",
+          "I recommend one more four-weekend trial in East, with a later departure and better passenger counts. I seek a temporary exception to the $50 benchmark for this test. The case for a permanent citywide service depends too heavily on what we assume would have happened without the feeder.",
+          "不迴避超標的可能性。首段寫清楚所求授權及規模。"
+        ],
+        [
+          "The apparent gain",
+          "East recorded 1,400 more network boardings during the trial, a 35% increase. Dividing $28,000 by that increase gives $20 per boarding. This is the strongest simple case for expansion. It credits the feeder with every additional journey during a city festival, even though boardings also rose in West, where the timetable did not change.",
+          "先完整重現對方算法，再點出當中哪個假設最脆弱。"
+        ],
+        [
+          "Two plausible baselines",
+          "West grew by 25%. Applying that rate to East’s earlier 4,000 boardings gives a baseline of 5,000. The remaining 400 boardings cost $70 each. If both districts would instead have gained the same 750 boardings, the estimated gain in East is 650 and the cost about $43. The two estimates fall on opposite sides of our benchmark. East’s larger initial network makes proportional growth a useful starting point, but the new festival venue could have drawn extra passengers to East alone.",
+          "先比較結果，再交代偏向哪個基線及原因。兩個數字都只能稱為估算。"
+        ],
+        [
+          "Interpreting the interviews",
+          "Of those surveyed, 44 would otherwise have used another local bus. Applying a further 44% discount to the estimated network gain could count the same diversion twice. The survey also missed riders on the last departure. We need their evidence before moving a service on which late-shift workers may rely.",
+          "指出重複扣減及抽樣時段兩個問題，將偏差連到實際決定。"
+        ],
+        [
+          "The next four weekends",
+          "The operator should repeat the feeder outside the festival period for $28,000 and move one lightly used early run to the final hour. For $2,000, the research team should count boardings and passengers left behind at every departure, survey both early and late riders, and check whether the change strands passengers who previously travelled earlier. Compare both districts with similar non-festival weekends before the trial.",
+          "三萬元全部有去向。班次改動並非人人受惠，故須觀察原來的乘客。"
+        ],
+        [
+          "Threshold for expansion",
+          "At the full test cost of $30,000, we need at least 600 additional network boardings to meet the benchmark. I would seek a limited extension only if that result holds under both baselines and early passengers retain a practical route home. Otherwise, retain the existing network and examine a targeted last connection for shift workers.",
+          "把每人次成本倒算成下輪要達到的數量，讓主管有清晰的批准條件。"
+        ]
+      ],
+      "lesson": [
+        "區分實際增幅和推算增幅",
+        "If East had grown at the same rate as West, the estimated gain would fall to 400 boardings after allowing for that growth.",
+        "The combined benefit falls to $1.55 million after allowing for the overlap between the two projects.",
+        "after allowing for 帶出已調整的因素。第一句明言採用相同增長率的假設。第二句的重疊金額由題目給出，確定程度較高。"
+      ]
+    },
+    "zh": {
+      "topic": "學前康復服務的輪候資訊",
+      "title": "公開一張排行榜，家長就能更快獲得支援嗎？",
+      "task": "有人建議每季公布各服務單位由申請至獲編配學前康復服務的平均輪候時間，按快慢排名，並優先向排名較前的單位增撥資源。試評估建議，表明立場，並提出既能讓家長掌握輪候情況、又能改善服務分配的方案。",
+      "sources": [
+        [
+          "c87ch05sum#5",
+          "審計署第 87 號第 5 章摘要 · 第 5 頁",
+          "審計署指出，該項平均輪候時間的計算涵蓋已獲編配名額者，未計仍在輪候冊上的兒童及例外個案。",
+          "先問「誰還沒被算進去」。可以提出另列在冊者已等候多久。",
+          "https://www.aud.gov.hk/pdf_ca/c87ch05sum.pdf#page=5"
+        ],
+        [
+          "c87ch06sum#2",
+          "審計署第 87 號第 6 章摘要 · 第 2 頁",
+          "2025–26 年度，85 隊到校服務隊之中，21 隊服務少於 100 名第一層兒童。社署表示全部隊伍均能按相關服務量標準提供所須訓練時數。",
+          "人數、時數和輪候是三個口徑。到校服務隊資料不足以替所有服務單位排名。",
+          "https://www.aud.gov.hk/pdf_ca/c87ch06sum.pdf#page=2"
+        ]
+      ],
+      "quiz": [
+        "某季先處理九宗各等一個月的個案，另一宗已等了十個月仍未獲編配。按題述的已編配口徑，平均是多久？",
+        "一個月",
+        "一點九個月",
+        "十個月",
+        0,
+        "九宗已編配個案各等一個月。第十宗仍等候，未進入這個平均。它的處境應以在冊者已等候時間另行呈現。"
+      ],
+      "plan": [
+        "想像一個單位本季集中處理積壓多年的難題，平均數會朝哪邊走？",
+        "解釋排名如何改變前線接案誘因，並列出至少一個另類解釋。",
+        "替家長寫一張有用的資訊表，再說明撥款應多看哪一項。"
+      ],
+      "fix": [
+        "輪候愈短，服務效率一定愈高。",
+        "若單位本季優先處理久候個案，已獲編配者的平均輪候時間反而可能上升。",
+        "用一個反例拆開表面相關和真實表現。"
+      ],
+      "transfer": [
+        "若只公開數據而不掛鈎撥款，還需要分組嗎？",
+        "需要。家長仍可能把不同服務或支援需要混在一起比較。取消獎懲只能減少部分誘因。"
+      ],
+      "modelTitle": "讓仍在等候的孩子出現在統計裏",
+      "paras": [
+        [
+          "提出立場",
+          "家長最想知道的是孩子還要等多久，服務單位最容易回答的卻是上一批孩子等了多久。兩者之間的差距，正是我贊成定期公開輪候資料、反對按單一平均數排名撥款的原因。政府應同時交代已獲編配和仍在輪候兩批兒童的處境，讓資源優先流向需求長期未獲滿足之處。",
+          "用兩個近似的問句點出統計口徑，不急於引用一串數字。"
+        ],
+        [
+          "公開的實際價值",
+          "對要調動工作時間接送子女的家庭，輪候長短會影響他們是否需要另覓過渡服務。定期更新資料，並列出各區可查詢的支援途徑，可以減少家長逐一打電話碰運氣的需要。若相同類別服務在某區連續數季出現長時間輪候，社署亦有理由查問當地是否欠缺合適人手或場地。",
+          "把透明度寫成家長可以做的具體決定。"
+        ],
+        [
+          "平均數的盲點",
+          "審計署第八十七號報告書指出，相關平均輪候時間以已獲編配者計算，沒有包括仍在等候的兒童及例外個案。假設某單位本季剛為一批久候兒童安排服務，它的平均輪候時間可能上升。若排名隨即下跌，連撥款機會也一併減少，最努力處理積壓個案的單位反而可能吃虧。",
+          "把資料定義推到一個反直覺結果，反駁才有實質內容。"
+        ],
+        [
+          "回應獎勵效率的主張",
+          "支持排名的人擔心，把更多資源交給輪候較長的單位，會獎勵辦事緩慢的機構。這個顧慮值得正視。審計資料亦顯示，到校服務隊所服務的兒童人數不一，而社署表示各隊能提供相關標準所須的訓練時數。單靠人數難以比較投入與產出，同樣地，等候日數也不能指出延誤發生在哪一步。",
+          "第二份材料屬相近服務，只用來說明衡量方法的限制。"
+        ],
+        [
+          "兩張資料表",
+          "社署可每季按服務類別及地區公布兩張表。第一張列出本季獲編配人數、輪候時間中位數及第九十百分位數。第二張則列出季末仍在冊人數、已等候超過指定時限的人數及可用空缺。兩表均應說明排除項目，小量個案可合併地區呈報，以免家庭身分被辨認。家長查詢時，也應獲告知過往分布不等於個別兒童的承諾日期。",
+          "分開流量和存量，亦交代小樣本及私隱問題。"
+        ],
+        [
+          "撥款跟着成因走",
+          "若單位明有空缺，家長卻遲遲未獲通知，社署應先縮短轉介及回覆流程。若名額持續用盡、區內久候兒童仍增加，才考慮增購服務。半年後應覆核久候人數和獲編配後實際開始服務的時間。讓孩子早一點得到合適支援，比令某間機構的排名好看更值得獎勵。",
+          "兩個可觀察條件對應兩種不同處方，最後把指標推至真正開始服務。"
+        ]
+      ],
+      "lesson": [
+        "平均輪候時間只涵蓋已獲編配者",
+        "已獲編配者的輪候紀錄可供單位追查服務流程何處拖延。公開時應同列尚在等候的人數及已等候的時間。",
+        "若只按這個平均數獎勵單位，尚未獲編配的長期輪候者就不會拉高當期平均數，資源分配可能忽略最迫切的需要。",
+        "一邊談數字適合甚麼用途，另一邊談它不適合承擔哪項決定。這種寫法也適用於只記錄已結案投訴的服務報告。"
+      ]
+    }
+  },
+  {
+    "skill": "配置有限資源",
+    "level": "挑戰",
+    "focus": "比較平均效益和最後一個名額的價值",
+    "en": {
+      "topic": "河道改善與工程取捨",
+      "title": "Which flood works should come first?",
+      "office": "Capital Works Secretariat",
+      "task": "A committee proposes funding the two schemes with the lowest cost per property. Write an internal discussion paper for the Secretary. Check the committee’s ranking, recommend a feasible portfolio under both limits and set out how to handle uncertainty and objections from traders.",
+      "lead": "Each scheme is indivisible. Properties are counted once within each scheme. Expected annual loss avoided is the engineering team’s estimate for a typical year. All schemes have the same service life and maintenance cost per scheme. The committee's objective is to maximise expected annual loss avoided, subject to the resource limits.",
+      "table": [
+        [
+          "Scheme",
+          "Capital cost ($m)",
+          "Crew weeks",
+          "Properties",
+          "Annual loss avoided ($m)"
+        ],
+        [
+          "A · Market",
+          "5",
+          "7",
+          "500",
+          "1.00"
+        ],
+        [
+          "B · Wharf",
+          "4",
+          "4",
+          "300",
+          "0.85"
+        ],
+        [
+          "C · School",
+          "3",
+          "5",
+          "200",
+          "0.65"
+        ],
+        [
+          "D · Hill",
+          "2",
+          "3",
+          "100",
+          "0.35"
+        ]
+      ],
+      "b": "A and B protect 100 of the same properties. If both are selected, deduct $0.30m from their combined annual benefit, with no saving in cost or time. There are no other overlaps. Market traders would lose delivery access for two mornings under A. Under C, the team can work during the school holiday. No monetary value was assigned to missed lessons.",
+      "c": "This year’s limits are $9m and 11 crew weeks. All schemes can start this year. A new survey due in two weeks may reduce the annual estimate for C by $0.25m. It will not affect the other estimates. A decision is needed now, but tenders can be held for three weeks without penalty.",
+      "quiz": [
+        "若只看題設的預計年度減損，尚未有新勘測時哪個可行組合最好？",
+        "A 加 B，減損 155 萬元",
+        "B 加 C，減損 150 萬元",
+        "B 加 C 加 D，減損 185 萬元",
+        0,
+        "A 加 B 扣去重疊後可減損 155 萬元，仍高於 B 加 C 的 150 萬元。B 加 C 加 D 則需十二個工作周，超出十一周的上限。"
+      ],
+      "plan": [
+        "逐一排除超時組合，再扣重疊效益。",
+        "不能把受惠物業數目相加兩次，更不能把一年減損當成工程全期淨收益。",
+        "用新勘測後的情境再排一次，向主管解釋決定會否改變。"
+      ],
+      "fix": [
+        "A and B protect 800 properties and save $1.85m a year.",
+        "After allowing for 100 shared properties, A and B cover 700 distinct properties and have an estimated combined annual benefit of $1.55m.",
+        "100 是物業重疊數，三十萬元是金額重疊，兩者分別處理。"
+      ],
+      "transfer": [
+        "若承建隊只剩十個工作周，且 C 的估值下調，哪組較好？",
+        "A 加 B 需要十一周，不能選。A 加 D 減損 135 萬，B 加 C 下調後為 125 萬，B 加 D 為 120 萬。應選 A 加 D。"
+      ],
+      "modelTitle": "Selecting a flood protection programme",
+      "paras": [
+        [
+          "Decision sought",
+          "I recommend approving the Market and Wharf schemes together for $9 million and 11 crew weeks. Their combined estimated benefit is $1.55 million a year. Approval should be conditional on confirmation of the shared-property adjustment and a plan to preserve deliveries to the market. We have three weeks before tenders must be released.",
+          "把建議和兩個硬限制寫在一起。工程批准與發標分開，留下核實空間。"
+        ],
+        [
+          "The committee’s ranking",
+          "Market costs $10,000 per listed property. The corresponding costs for Wharf, School and Hill are about $13,333, $15,000 and $20,000. The committee has correctly identified the two cheapest individual schemes on that measure. However, its ranking gives the same weight to properties facing very different losses. It also counts a shared property in each scheme that protects it.",
+          "承認排名算對，同時指出排名所回答的問題與委員會目標有別。"
+        ],
+        [
+          "Testing combinations",
+          "Market and Wharf cover 700 distinct properties, not 800. Deducting the $300,000 overlap from their stated benefits leaves $1.55 million. Wharf and School would avoid $1.50 million in annual losses for $7 million and nine crew weeks. Adding Hill to that pair would meet the capital ceiling but require 12 crew weeks. Market and School also require 12. The best remaining pair, Market and Hill, offers $1.35 million. No single scheme can match the preferred pair.",
+          "不用把所有組合逐項抄出，交代最接近的可行替代方案和最吸引的不可行組合。"
+        ],
+        [
+          "The price of the final gain",
+          "Compared with Wharf and School, our choice commits another $2 million and two crew weeks for only $50,000 more expected protection a year. If the committee wished to preserve capital for other uses, the cheaper pair would merit serious consideration. The stated objective, however, is to maximise the annual loss avoided within this year’s limits. Without a discount rate or a service life in years we cannot establish which option offers the larger lifetime net benefit.",
+          "五萬元是邊際差額。明確區分指定目標和另一個同樣合理的政策目標。"
+        ],
+        [
+          "Uncertainty and disruption",
+          "The new survey could reduce the benefit of Wharf and School to $1.25 million. It cannot improve that pair’s current ranking on the information supplied. A more consequential uncertainty is the overlap between Market and Wharf. If the deduction exceeds $350,000 and the School estimate holds, Wharf and School would move ahead. The engineering team should verify the shared properties before tender. It should also report separately on school disruption, which the monetary estimates exclude.",
+          "從兩組金額反推排序翻轉點，指出哪項不確定性真正影響決策。"
+        ],
+        [
+          "Implementation",
+          "The works manager should agree temporary loading points with traders and stagger the two morning closures. Any arrangement requiring extra capital or crew time must return to the committee because neither limit has headroom. After the first wet season, compare flood depths and disruption with earlier events of similar rainfall, and use the results to revise next year’s estimates.",
+          "兩項資源都用盡，不能隨意另加一筆補貼。用相近雨量比較，避免把少雨當成功。"
+        ]
+      ],
+      "lesson": [
+        "交代多花一元換到甚麼",
+        "Compared with Wharf and School, the preferred pair costs an extra $2 million for a further $50,000 in expected annual protection.",
+        "Compared with reminders alone, the evening desk package costs an extra $30,000. We need to know how many additional readers it helps.",
+        "前句知道新增效益，後句只有新增成本。兩項資料都要有，才可算出每多服務一人的成本。不要把整體使用者人數充當新增人數。"
+      ]
+    },
+    "zh": {
+      "topic": "廢電器回收與巡查",
+      "title": "每家店都查一次，監管便更公平嗎？",
+      "task": "有意見建議環保署規定，在既定巡查人手下，所有獲批註除舊服務方案的銷售商每三年至少接受一次實地巡查，並公布每年達標比例。試分析建議能否提升監管成效，表明立場並提出具體執行或替代方案。",
+      "sources": [
+        [
+          "c83ch03#7",
+          "審計署第 83 號第 3 章 · PDF 第 7 頁",
+          "2018 年 8 月至 2024 年 3 月，3,617 個獲批註方案的銷售商中，2,022 個未被巡查。環保署採用風險為本的方式，審計署指缺少揀選理據的文件紀錄。",
+          "銷售商與登記供應商有別。不能把供應商的巡查周期寫成銷售商已負有的要求。",
+          "https://www.aud.gov.hk/pdf_ca/c83ch03.pdf#page=7"
+        ],
+        [
+          "c83ch03#6",
+          "同章摘要 · PDF 第 6 頁",
+          "截至 2024 年 3 月，持牌處置商到期須交的 331 份季度報告中，82 份未在到期日前提交。報告亦記載環保署其後更新有關指引。",
+          "這是處置端的資料，與銷售商巡查屬不同環節。可討論如何交叉查證，不能把兩個比率相加。",
+          "https://www.aud.gov.hk/pdf_ca/c83ch03.pdf#page=6"
+        ]
+      ],
+      "quiz": [
+        "若巡查名單總是根據投訴產生，可能漏掉哪一類個案？",
+        "已收到多宗投訴的商戶",
+        "已列作覆查的商戶",
+        "受影響市民不清楚投訴途徑的商戶",
+        2,
+        "沒有收到投訴可以源於沒有問題，也可以源於投訴成本高。抽取一批低投訴個案有助檢查選樣盲點。"
+      ],
+      "plan": [
+        "用銷售商數目估算每年最低覆蓋量，列明名單固定的假設。",
+        "問每次重查高風險商戶，會否擠走第一次抽查。",
+        "設計一項制度，讓公眾知道為甚麼有些商戶查得較密。"
+      ],
+      "fix": [
+        "有五成六商戶未受巡查，反映過半商戶違規。",
+        "五成六是未被巡查的比例。要了解這批商戶的合規情況，須從中抽樣核查，並交代抽樣方法。",
+        "「沒有觀察」不代表已觀察到負面結果。"
+      ],
+      "transfer": [
+        "若新增人手足以三年查遍所有銷售商，是否就應取消風險排序？",
+        "不應。最低覆蓋和加密巡查可並存，仍要為有嚴重線索的個案安排及時覆查。"
+      ],
+      "modelTitle": "讓沒有投訴的商戶也有機會被查",
+      "paras": [
+        [
+          "提出立場",
+          "上門收走一部舊雪櫃後，顧客很難知道雪櫃去了哪裏。若監管主要依賴投訴，最難察覺的問題恰好最少有人舉報。為此，我支持公開巡查覆蓋情況，但反對在人手不變下硬性規定每三年查遍所有銷售商。較好的安排是保留高風險覆查，同時從其餘商戶隨機抽查。",
+          "由顧客看不到的環節引出資訊差距，直接解釋抽查的需要。"
+        ],
+        [
+          "承認劃一規則的長處",
+          "審計署第八十三號報告書顯示，在二〇一八年八月至二〇二四年三月間，三千六百一十七個獲批註方案的銷售商中，有二千零二十二個未被巡查。這個數字不能證明商戶違規，卻說明相當一部分商戶在該段時間沒有接受這項檢查。劃一周期容易理解，也讓前線有明確責任補查長期未被接觸的商戶。",
+          "先交代時段和對象，再刻意限制結論。支持的一方也有合理價值。"
+        ],
+        [
+          "算出取捨",
+          "若暫以當時的名單估算，假設三年內沒有商戶加入或退出，平均每年便要巡查約一千二百零六個不同銷售商，才可完成一輪。這還未計算接獲嚴重投訴後的覆查。若前線只餘一天可用，為達標而先到一家從未受查的小店，可能令有多宗舉報的大型商戶再等一個月才受查。",
+          "這是工作量估算，沒有假裝已掌握實際編制。情境用「若」標明。"
+        ],
+        [
+          "令揀選有跡可尋",
+          "風險排序也有弱點。審計署當時未見揀選銷售商和收集者作巡查的理據紀錄，公眾便難以知道差別待遇是否合理。環保署可要求主管每季記錄各類案件的揀選原因，例如過往違規、未能出示交收紀錄及長期未查。另把部分巡查時段留給分區隨機抽樣，並保留抽樣名單供內部覆核。",
+          "說明自己的首選也有弱點，制度才有針對性。"
+        ],
+        [
+          "追查實際去向",
+          "巡查時，職員可抽取一批除舊訂單，沿收集者的交收紀錄追至處置端，查核件數和日期能否吻合。審計報告亦曾指出部分持牌處置商延交報告，並記載其後更新指引。遇到資料缺口應先核實有否延報，讓商戶解釋差異，才決定是否進一步調查。",
+          "帶入已更新指引的時間線，避免把歷史問題當成今日定論。"
+        ],
+        [
+          "以結果覆核",
+          "年度報告應分開公布隨機抽查和高風險巡查的覆蓋率、嚴重問題及限期內完成整改的比例。若隨機組反覆發現某類商戶存在重大問題，便須調整下一輪的揀選準則。公眾由此可看到巡查如何改變商戶行為，也知道哪些地方仍有盲點。",
+          "兩組樣本的選法不同，分開匯報可避免拿查獲率直接評定優劣。"
+        ]
+      ],
+      "lesson": [
+        "有二千零二十二個銷售商未被巡查",
+        "劃定最低巡查頻次可把長期未接觸的商戶納入名單，降低完全依賴投訴所造成的盲點。",
+        "未查商戶數目可觀。若不掌握覆查工作量便承諾查遍全部商戶，前線或須推遲處理已有嚴重線索的個案。",
+        "同一個數字既顯示覆蓋缺口，也提醒決策者估算人手。若主張增聘職員，還要查每次巡查及跟進所需的工時。"
+      ]
+    }
+  },
+  {
+    "skill": "校正比較基準",
+    "level": "挑戰",
+    "focus": "拆開個案組合，檢查排名能否支持撥款決定",
+    "en": {
+      "topic": "投訴處理與績效獎金",
+      "title": "Who deserves the service bonus?",
+      "office": "Consumer Services Office",
+      "task": "The Director wants to pay next quarter’s entire bonus to the contractor with the higher overall rate of closure within ten working days this quarter. Prepare a discussion paper in English. Assess the proposed ranking, show how the result would change with a common case mix and recommend a workable incentive scheme for next quarter.",
+      "lead": "Every case received in the quarter has now been followed for at least 30 working days. Each contractor handled 100 cases. “On time” means a first closure recorded within ten working days of receipt. Staff did not check whether the problem had been resolved.",
+      "table": [
+        [
+          "Contractor",
+          "Routine cases",
+          "Routine on time",
+          "Complex cases",
+          "Complex on time"
+        ],
+        [
+          "Harbour",
+          "90",
+          "81",
+          "10",
+          "2"
+        ],
+        [
+          "Garden",
+          "20",
+          "19",
+          "80",
+          "24"
+        ]
+      ],
+      "b": "Cases were allocated by district. Contractors classified their own cases. A resident says her case was closed after a standard reply and she had to complain again. No systematic data on repeat complaints are available. Both contractors will participate in a pilot if the rules are announced before the quarter starts.",
+      "c": "The office expects exactly 200 new cases next quarter, half routine and half complex. It can assign them centrally. A maximum of $12,000 is available for bonuses and checks together. An independent review of 40 files costs $2,000. Central allocation, logging and classification can be managed by existing staff. No bonuses have been promised.",
+      "quiz": [
+        "如果兩家公司都處理一半簡單、一半複雜個案，並維持各自分類達標率，結果如何？",
+        "Harbour 83%，Garden 43%",
+        "Harbour 55%，Garden 62.5%",
+        "兩家公司都是 63%",
+        1,
+        "Harbour 是 90% 與 20% 的平均，Garden 是 95% 與 30% 的平均。這是假設組合相同的比較，不能保證下季會重現。"
+      ],
+      "plan": [
+        "用真實宗數算整體達標率，再按難度分組。",
+        "用下季預計的一比一比例重算，解釋排名逆轉的原因。",
+        "同時管好分類權和結案權。獎金公式要能在所有人達標時仍然支付。"
+      ],
+      "fix": [
+        "Garden is clearly better and should get all the money.",
+        "Garden recorded a higher rate in both categories, but the contractors set their own categories and neither recorded whether problems were resolved.",
+        "先寫可觀察的差距，再指出分類與質素兩個限制，讓主管明白為何仍有必要試行。"
+      ],
+      "transfer": [
+        "假設下季有九成簡單個案，按同一比例再算一次，誰的比率較高？",
+        "Harbour 為 83%，Garden 為 88.5%。只要兩家用同一組權重，Garden 在兩類都領先，綜合比率便會領先。這仍然未消除自行分類的問題。"
+      ],
+      "modelTitle": "A fair test for the complaints bonus",
+      "paras": [
+        [
+          "Decision sought",
+          "I recommend that we reserve the bonus for a one-quarter trial under common rules. The proposed award would reward Harbour partly because it handled a relatively easy caseload. It would also give both contractors a reason to close files before residents have received a useful answer.",
+          "首段指出分配不公和行為誘因兩項風險，下文分別處理。"
+        ],
+        [
+          "What the totals hide",
+          "Harbour closed 83 of its 100 cases on time, against 43 at Garden. Yet Garden led on routine cases, closing 19 out of 20 on time (95%), compared with Harbour’s 81 out of 90 (90%). It also led on complex cases, by 30% to 20%. Four in five of Garden’s cases were complex, whereas only one in ten of Harbour’s fell into that category.",
+          "讓讀者先看到原排名，才揭示按類別比較後兩組結果都逆轉。"
+        ],
+        [
+          "A common caseload",
+          "Giving each category equal weight, as in next quarter’s forecast, yields an illustrative rate of 62.5% for Garden and 55% for Harbour. I would hesitate to award the money to Garden on that basis. A case classed as complex in one district might be routine in the other. Harbour’s complex rate rests on only ten observations.",
+          "用預計來季的組合說明權重的來源，並交代小樣本問題。"
+        ],
+        [
+          "Allocation and payment",
+          "Before the quarter starts, our office should publish a classification guide and assign 50 cases of each type to each contractor by random draw within each category. We should offer $50 for each timely closure that remains closed for a further 15 working days. Staff should link repeat contacts about the same unresolved issue to the original file. Even if all 200 qualify, payments would total $10,000.",
+          "分案、計時、覆核與預算連在一起，獎金以最高可能支出計算。"
+        ],
+        [
+          "Checking quality",
+          "A resident’s experience with a standard reply illustrates a risk, although we cannot tell how common it is. I would spend the remaining $2,000 on an independent review of ten randomly selected files from each contractor in each category. Reviewers should check the substance of replies and any repeat contacts. A disputed payment should be held for review, with an opportunity for the contractor to produce evidence.",
+          "明確交代四組各十份，並避免用一宗投訴推斷普遍情況。"
+        ],
+        [
+          "Review",
+          "Once all cases have had the full follow-up period, the Director should compare timely closures, repeat complaints and the quality findings separately for each category. If faster closures come with more unresolved complaints, we should suspend the bonus and examine the files before extending the trial.",
+          "等到每宗個案都有同樣的跟進期，才比較是否重開。"
+        ]
+      ],
+      "lesson": [
+        "有保留地提出建議",
+        "I would defer the award until both contractors have been assessed under the same rules.",
+        "I would defer the lease until we know how many readers still face long waits after reminders are introduced.",
+        "defer 表示暫緩。until 之後提出可驗證的條件，讓主管知道何時可以重議。若要永久否決，應另作明確交代。"
+      ]
+    },
+    "zh": {
+      "topic": "樹木巡查與風險公開",
+      "title": "一棵樹、一盞燈，市民會更安全嗎？",
+      "task": "有人提議政府為每棵恆常護養的樹木在網上地圖標示紅、黃、綠三級風險，讓行人自行選擇路線。試評議此建議，並說明政府如何向市民及時交代風險及跟進行動。",
+      "sources": [
+        [
+          "c85ch08#5",
+          "審計署第 85 號第 8 章 · PDF 第 5 頁",
+          "截至 2024 年 12 月 31 日，40 個樹木管理部門恆常護養政府土地上約 170 萬棵樹木。管理土地的部門負責其樹木，發展局樹木辦負責統籌。",
+          "可用於劃分更新、跟進與統籌的責任。總數不能告訴你行人每天接觸多少棵危樹。",
+          "https://www.aud.gov.hk/pdf_ca/c85ch08.pdf#page=5"
+        ],
+        [
+          "c85ch08#6",
+          "同章摘要 · PDF 第 6 頁",
+          "在 2020–21 至 2023–24 年度的評估周期，部門進度報告的巡查總數均高於提交共用平台的紀錄數目。平台一度可接納遲於提交日的巡查日期。共用平台於 2025 年 7 月全面實施。",
+          "可說明資料核對的重要性。當年的紀錄差異不足以推斷有人漏查，亦不足以證明問題一直持續。",
+          "https://www.aud.gov.hk/pdf_ca/c85ch08.pdf#page=6"
+        ]
+      ],
+      "quiz": [
+        "紀錄差額最能支持哪項建議？",
+        "公開前先核對不同系統的資料及日期",
+        "把所有未配對的樹木視為危樹",
+        "認定涉及的部門均沒有巡查",
+        0,
+        "差額顯示資料需要釐清，未能直接量度樹木的安全狀況。應先按地點、日期及紀錄編號追查。"
+      ],
+      "plan": [
+        "從市民要決定是否改道出發，說清楚他需要知道甚麼。",
+        "用部門分工及資料時間線解釋，一個顏色可能隱藏哪些資訊。",
+        "分開緊急封路與長期問責，為各自設計更新方式。"
+      ],
+      "fix": [
+        "政府樹木資料混亂，公開只會製造恐慌。",
+        "若地圖沒有標明評估日期，市民可能把風暴前的綠色標記，誤當作風暴後仍可通行的保證。",
+        "把情緒判斷改成一個可觀察、可處理的誤會。"
+      ],
+      "transfer": [
+        "若所有巡查紀錄已實時同步，你會改變立場嗎？",
+        "可支持公開更多單株評估資料，但仍要說明評估的時效和限制。實時同步只代表已完成的評估迅速上載，風暴後未經查看的變化仍是未知之數。"
+      ],
+      "modelTitle": "讓行人知道下一步怎樣走",
+      "paras": [
+        [
+          "從行人的決定切入",
+          "早上送孩子上學，家長在地圖上看見校門附近有三棵樹標作黃色。他應該走到對面馬路，還是繞經另一個校門？倘若連受影響的路段也無從得知，地圖再精細，家長仍難作決定。我贊成公開樹木風險及處理進度，但建議先公布受影響的路段、臨時措施和下次更新時間，暫緩為每棵樹亮燈。",
+          "用一項具體選擇測試政策效用，開首已交代贊成和保留的部分。"
+        ],
+        [
+          "肯定公開的價值",
+          "逐棵標示的好處，在於街坊可認出自己每天經過的樹木。若一棵樹長期亮紅燈，附近居民便可追問負責部門何時處理。對學校和院舍而言，事先知道出入口附近的情況，也有助職員安排接送。若政府只公布全港巡查總數，這些切身需要就會落空。",
+          "替支持者提出一個有力理由，後文的替代方案也須保留這項好處。"
+        ],
+        [
+          "辨明時效",
+          "然而，行人看到的顏色，往往是上次評估的結果。昨晚風雨過後，即使早前亮綠燈的樹木已有斷枝，今日的地圖仍可能一片綠色。倘若政府為求穩妥，凡未及複查便一律轉紅，居民又難以分辨哪條路已經封閉，哪處只是在等候查看。評估時間和現場措施一旦欠奉，三種顏色都可能誤導。",
+          "同時考慮寬鬆與保守的標示方法，說明共同缺口。"
+        ],
+        [
+          "選用歷史證據",
+          "審計署第八十五號報告書記載，在二〇二〇至二一年度起的四個評估周期，部門進度報告所載的巡查總數，均高於提交共用平台的紀錄數目。共用平台其後在二〇二五年七月全面實施。舊有差額不足以證明今日仍有相同問題，卻提醒我們，上線前須先抽查紀錄能否與現場對應，並防止系統接受尚未到來的巡查日期。",
+          "把舊資料轉成上線前要驗證的問題，保留其後的制度變化。"
+        ],
+        [
+          "分工和通報",
+          "截至二〇二四年年底，約一百七十萬棵政府土地上的樹木由四十個部門恆常護養。發展局樹木辦可先訂明共用欄目，由管理該處土地的部門在發現危險時安排現場圍封和指示，隨即在地圖標出受影響路段、可用通道及下次覆核時間。居民可按地點附上照片報告異常，獲發編號查閱進度。",
+          "以規模和分工說明為何要統一欄目，同時照顧沒有看手機的行人。"
+        ],
+        [
+          "檢驗替代方案",
+          "政府可先在學校及院舍附近試行，按月公布由確認危險至發出通告的時間，以及逾期未處理的個案和理由。若現場抽查發現圍封已移走而地圖仍指道路封閉，部門便須改善撤銷通告的程序。待資料穩定，再加入附有日期的單株評估供居民查閱，讓家長既能及時改道，也能追問那幾棵樹後來怎樣處理。",
+          "回應第二段的問責理由，結尾再用校門情境驗證建議。"
+        ]
+      ],
+      "lesson": [
+        "四十個部門負責恆常護養樹木",
+        "市民未必知道某段行人路由誰管理。共用地圖可依位置把報告送交負責部門，減少居民逐處查問。",
+        "多個部門同時維護一張地圖，若更新責任沒有劃清，舊標記就可能一直留在原處。逐棵公開前應先測試跨部門轉介。",
+        "部門數目能說明統籌的需要，單憑數目卻不能斷言部門互相推諉。若要證明轉介有延誤，須再查個案紀錄。"
+      ]
+    }
+  }
+]

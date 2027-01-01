@@ -8,6 +8,28 @@ def check(test,message):
  if not test:raise ValueError(message)
 def digest(p,expected):
  check(p.is_file() and hashlib.sha256(p.read_bytes()).hexdigest()==expected,'Missing or changed file '+str(p))
+def check_cases(seen,paths):
+ papers=read('data/cases.json')
+ check(len(papers)>=6,'Missing practice set')
+ for n,pair in enumerate(papers,1):
+  for lang in ('zh','en'):
+   q=pair[lang]
+   tag='Practice set %d (%s)'%(n,lang)
+   check(q['title'] and q['task'] and len(q['quiz'])==6 and q['quiz'][4] in range(3),tag+' question')
+   check(len(q['plan'])==3 and len(q['transfer'])==2 and len(q['fix'])==3 and len(q['lesson'])==4,tag+' notes')
+   check(q['modelTitle'] and len(q['paras'])==6 and all(len(row)==3 and all(row) for row in q['paras']),tag+' model')
+   if lang=='en':
+    check(len(q['table'])>=3 and len(set(map(len,q['table'])))==1 and q['b'] and q['c'], tag+' case file')
+   else:
+    check(len(q['sources'])>=2,tag+' evidence')
+    for key,label,fact,hint,url in q['sources']:
+     if key.startswith('P'):
+      check(key in seen and key in url and url.startswith('https://www.info.gov.hk/'),tag+' press link')
+     else:
+      doc,_,page=url.partition('#page=')
+      check(doc in paths and paths[doc][0].startswith('audit/') and page.isdigit(),tag+' audit link')
+      check('## PDF 第 '+page+' 頁' in (ROOT/'archive'/paths[doc][0]).read_text(encoding='utf8'),tag+' citation')
+ print('Verified bilingual practice sets:',len(papers))
 def main():
  private=(ROOT/'PRIVATE').exists()
  ledger=read("archive/files.json")
@@ -51,6 +73,7 @@ def main():
    if i==0:check(row['id'] in seen,'Missing press id')
  check(all(i['id'] in ids for i in brief['chosen']),'Unlinked exercise')
  paths=read('current/paths.json')
+ check_cases(seen,paths)
  problems={url for url,_ in pending}
  for url,meta in read('current/manifest.json').items():
   if meta['k'] in ('audit','policy','budget'):

@@ -77,6 +77,7 @@ jobs:
       - name: Verify Markdown, monthly reading bundles, backups and course links
         run: |
           node --check fresh.js
+          node --check cases.js
           python3 -B updates/test_refresh.py
           python3 -Bu updates/check.py
       - name: Store verified changes
