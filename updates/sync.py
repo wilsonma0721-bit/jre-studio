@@ -42,11 +42,11 @@ def clean(s):
  return ' '.join(html.unescape(re.sub(r'<[^>]+>',' ',s)).translate(dict.fromkeys(map(ord,'\u200b\ufeff\u200c\u200d'))).split())
 def valid(url):
  u=urlsplit(url);return u.scheme=='https' and u.hostname in {'www.legco.gov.hk','app.legco.gov.hk','www.info.gov.hk','www.budget.gov.hk','www.policyaddress.gov.hk','www.aud.gov.hk','app.data.gov.hk','wilsonma0721-bit.github.io','raw.githubusercontent.com'} and not u.username
-def fetch(url,tries=3):
+def fetch(url,tries=2,timeout=12):
  if not valid(url):raise ValueError('invalid source')
  for i in range(tries):
   try:
-   with urlopen(Request(url,headers={'User-Agent':'JREStudyRoom/2.0 (educational public archive)'}),timeout=25) as f:
+   with urlopen(Request(url,headers={'User-Agent':'JREStudyRoom/2.0 (educational public archive)'}),timeout=timeout) as f:
     if not valid(f.url):raise ValueError('unexpected redirect')
     data=f.read(32000001)
     if not data or len(data)>32000000:raise ValueError('invalid response size')
@@ -84,7 +84,7 @@ def press(meta):
   rows.append(r)
  if not rows:raise ValueError('empty press feed')
  meta['feed']=st
- stale=(dt.datetime.now(HK)-dt.datetime.fromisoformat(st['checked'])).total_seconds()>32*3600
+ stale=bool(os.getenv('PRESS_FAILED')) or (dt.datetime.now(HK)-dt.datetime.fromisoformat(st['checked'])).total_seconds()>32*3600
  return rows,(['waiting for press archive'] if stale or st.get('missing') else []),str(st['count'])+' 份已歸檔 · 公報庫核對 '+st['checked'][:16].replace('T',' ')
 
 def anchors(s):
@@ -167,14 +167,21 @@ def audit(meta):
   if len(rows)==start:raise ValueError('empty audit chapters')
  meta['number']=ids[0]
  return rows,[],'第 '+str(ids[0])+' 號報告書'
+FEEDS=['ccounmtg','cfc','cbriefs','cpanels','cresearch_publications','cbc','cpac','chc','cpolicy_pulse','cbills']
 def legco(meta):
+ # OData and RSS sometimes fail simultaneously. Limit a full round to about a minute.
+ started=time.monotonic()
+ def request(url):
+  if time.monotonic()-started>=50:raise TimeoutError('source time budget')
+  return fetch(url,tries=1,timeout=9)
+
  rows=[];warnings=[]
  # A rolling query also captures records that were released several weeks later.
  start=min(today-dt.timedelta(days=120),dt.date.fromisoformat(meta.get('cursor',str(today)))-dt.timedelta(40))
  try:
   for skip in range(0,6000,500):
    url=META+'Questions?'+urlencode({'$filter':"MeetingDate ge datetime'"+str(start)+"T00:00:00' and HansardType eq 'Chinese'",'$top':500,'$skip':skip,'$orderby':'MeetingDate desc,RundownID desc'})
-   data=json.loads(fetch(url))['value']
+   data=json.loads(request(url))['value']
    for r in data:
     t=clean(r['Subject']);u=r['HansardFileURL']
     if not valid(u) or not t:continue
@@ -184,30 +191,61 @@ def legco(meta):
   if rows:meta['cursor']=str(today)
   elif today.month not in (8,9):warnings.append('Questions empty')
  except Exception as e:warnings.append('Questions: '+str(e)[:90])
- for feed in ['ccounmtg','cfc','cbriefs','cpanels','cresearch_publications','cbc','cpac','chc','cpolicy_pulse','cbills']:
+ def read_feed(feed):
   try:
-   s=ET.fromstring(fetch(LEG+'tc/rss/'+feed+'.xml'))
-   if s.find('channel') is None:raise ValueError('feed')
+   s=ET.fromstring(request(LEG+'tc/rss/'+feed+'.xml'))
+   if s.find('channel') is None:raise ValueError('invalid RSS')
+   found=[]
    for item in s.findall('channel/item'):
     u=item.findtext('link','').replace('http://','https://')
-    if not valid(u):continue
+    if not valid(u) or urlsplit(u).hostname!='www.legco.gov.hk':continue
     t=clean(item.findtext('title',''))
     desc=clean(item.findtext('description',''))[:350]
     spec=re.search(r'《[^》]{3,65}》',desc)
     if spec and spec[0] not in t:t+=' · '+spec[0]
     dtstr=stamp(item.findtext('pubDate'))[:10]
-    # RSS pubDate is when the file was put on the feed, not the meeting date.
-    rows.append(record(4,dtstr,t,u,'文件上架 · '+u.split('/')[-1][:62],desc,code='L'+uid(u)))
-   time.sleep(.2)
-  except Exception as e:warnings.append(feed+' '+str(e)[:60])
- if not rows:raise ValueError('no LegCo data')
+    found.append(record(4,dtstr,t,u,'文件上架 · '+u.split('/')[-1][:62],desc,code='L'+uid(u)))
+   return found,None
+  except Exception as e:return [],feed+' '+str(e)[:70]
+ with ThreadPoolExecutor(3) as pool:
+  for found,err in pool.map(read_feed,FEEDS):
+   rows.extend(found)
+   if err:warnings.append(err)
+ print('LegCo:',len(rows),'records;',len(warnings),'warnings;',round(time.monotonic()-started,1),'s',flush=True)
+ for msg in warnings:print('LegCo issue:',msg,flush=True)
+ if not rows:raise ValueError('no LegCo data. '+' / '.join(warnings[:2]))
  return rows,warnings,'立法會開放數據及十組文件 RSS'
+
+def probe_legco(path):
+ meta=read(OUT/'sources.json',{}).get(NAMES[4],{})
+ try:
+  rows,issues,msg=legco(meta)
+  write(Path(path),dict(rows=rows,errors=issues,note=msg,cursor=meta.get('cursor'),day=str(today)))
+ except Exception as exc:
+  print('::warning::First LegCo check unavailable. Will retry on the main runner.',exc,flush=True)
+  write(Path(path),{})
+def synced_legco(meta):
+ # The read-only probe never writes directly to the site. Retry if its result is incomplete.
+ backup=read(Path(os.getenv('LEGCO_PROBE',str(BASE/'.probe/legco.json'))),{})
+ rows=backup.get('rows',[])
+ if not rows or backup.get('day')!=str(today) or not all(
+  r.get('k')==4 and valid(r['u']) and urlsplit(r['u']).hostname=='www.legco.gov.hk' and
+  re.fullmatch(r'(Q[0-9]+|L[0-9a-f]{18})',r['id']) and r['t'] and r['tags'] for r in rows):
+  return legco(meta)
+ if backup.get('cursor'):meta['cursor']=backup['cursor']
+ if not backup['errors']:
+  print('Using verified LegCo probe',len(rows))
+  return rows,[],backup['note']
+ try:
+  extra,issues,note=legco(meta)
+  return rows+extra,issues,note
+ except Exception:return rows,backup['errors'],backup['note']
 
 def run():
  previous=read(OUT/'sources.json',{})
  allitems={}
  status={}
- for k,fn in enumerate([press,annual(1),annual(2),audit,legco]):
+ for k,fn in enumerate([press,annual(1),annual(2),audit,synced_legco]):
   name=NAMES[k];meta=previous.get(name,{})
   items=read(OUT/('source'+str(k)+'.json'),[])
   index={r['id']:r for r in items}
@@ -231,5 +269,7 @@ def run():
  write(OUT/'sources.json',status)
  print('Completed',len(allitems))
  return status,allitems
-if __name__=='__main__':run()
+if __name__=='__main__':
+ if len(sys.argv)==3 and sys.argv[1]=='--legco':probe_legco(sys.argv[2])
+ else:run()
 

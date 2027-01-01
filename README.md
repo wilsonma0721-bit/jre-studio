@@ -1,12 +1,25 @@
 # JRE 研習室
 
-[開啟研習室](https://wilsonma0721-bit.github.io/jre-studio/) · [香港政府新聞公報檢索](https://wilsonma0721-bit.github.io/jre-studio/press/)
+[研習室](https://jre-wilson.pages.dev/)　·　[時事研習](https://jre-wilson.pages.dev/#fresh)　·　[全年公報庫](https://jre-wilson.pages.dev/press/)　·　[政策文件備份](archive/README.md)　·　[自動更新紀錄](https://github.com/wilsonma0721-bit/jre-studio/actions/workflows/refresh.yml)
 
 香港聯合招聘考試的非官方個人研習工具。八週課程以房屋、照顧、減廢、交通、青年就業、旅遊、融資和數碼共融為題。每週練習讀表、核對來源、撰寫中英文答卷和重寫。模考重新配搭練習題，兩題共用 180 分鐘。字數、提示及自評均供研習，未經官方評分或認可。正式要求以[公務員事務局說明](https://www.csb.gov.hk/tc_chi/recruit/exammat/353.html)為準。
 
+## 每週三小時，怎樣用新資料？
+
+在「時事」選一項材料，把本週查證時段內的 15 分鐘分成三段。先找原文數字及限制，再用中文回應不同意見，最後用四五句英文寫給主管。按「我的時事筆記」回看，也可以下載 Markdown。原來八週的教材會固定保留，方便對照新舊政策。時事題按標題及議題選配，相關材料和自擬練習需自行核實，沒有自動判卷。
+
+## 自動更新與保存
+
+- 主倉庫已合併原來的公報庫及其提交歷史。[公報資料夾](press/公報/)按年、月分開，有配對時在同一份 Markdown 上中文下英文。找不到官方對照時只列實有語言。從 2026 年起收錄，詳見[公報說明](press/使用說明.md)。
+- [GitHub Actions](.github/workflows/refresh.yml) 按香港時間每日約 06:17、18:17 核對即日、前一日和缺漏日期，接着讀取新一年度施政報告、附篇、預算案演辭、審計署報告章節、立法會質詢和十組 RSS。排程可延遲。時事頁顯示最近 94 日公報及持續累積的政策索引。異常時保留舊檔，見[來源狀態](current/sources.json)及[需重試文件](archive/retry.json)。
+- [文件清單](current/manifest.json)按去除頁碼的網址去重。優先保存新文件，網頁及 PDF 依網址分批重查，週期分別為 14、120 天。網頁轉純文字，PDF 依頁抽取，部分文字層不足者另附原檔。圖表、圖像、附件及修訂須查原件。僅作非商業研習，各文件均列明來源。參閱[施政報告](https://www.policyaddress.gov.hk/2026/tc/notices.html)、[財政預算案](https://www.budget.gov.hk/2026/chi/important.html)及[審計署](https://www.aud.gov.hk/chi/notices/notices.htm)告示。
+- [立法會](https://www.legco.gov.hk/tc/general/disclaimer.html)、[政府一站通](https://www.gov.hk/tc/about/copyright.htm)等的個人研習副本由私人備份庫另行處理，香港時間約 07:21、19:21 核對同一清單，網站不發布這些副本。媒體資料保留[研習摘要](updates/special.json)及來源。
+- 推送至 main 或排程完成後會自動發佈 [GitHub Pages](https://wilsonma0721-bit.github.io/jre-studio/)。[Cloudflare Pages](updates/cloudflare.mjs) 從已發佈版本自動更新，採用短期快取。若來源暫時不可用，改讀上次用 Wrangler 上傳的靜態副本。部分變更需等待快取更新。可比對 [Cloudflare 版本](https://jre-wilson.pages.dev/version.json) 與 [GitHub 版本](https://wilsonma0721-bit.github.io/jre-studio/version.json)。網站只發佈閱讀所需的資料及月度全文，不會部署任何私人筆記。
+- 若需手動重建 Cloudflare 備用副本，可在已登入 Wrangler 的終端依次執行 `python3 updates/stage.py`、`cp updates/cloudflare.mjs _site/_worker.js`、`wrangler pages deploy _site --project-name jre-wilson --branch main`。日常更新無須在電腦執行這些步驟。
+
 ## 使用及保存
 
-- 無須註冊。瀏覽器在本機儲存草稿、進度、詞卡、筆記及收藏。沒有帳戶同步。清除網站資料前可在「覆盤」下載備份。外部連結和 GitHub Pages 由相應網站提供。
+- 無須註冊。瀏覽器在本機儲存草稿、進度、詞卡、筆記及收藏。沒有帳戶同步。GitHub Pages 和 Cloudflare 是不同網域。要轉移記錄，可在原網站「覆盤」下載學習備份，再到新網站「覆盤」還原。還原會取代新網站的進度。外部連結和 GitHub Pages 由相應網站提供。
 - 可在公報檢索頁匯出語料，再在研習室載入 JSONL。匯入的正文只在當前分頁使用，按公報編號略過重複記錄。
 - 全文搜尋首次使用時讀取整份選讀庫。用流動數據時可先按標題搜尋。
 - 透過本機 HTTP 靜態伺服器亦可測試。於專案目錄執行 `python3 -m http.server 8080 --bind 127.0.0.1`，瀏覽 `http://127.0.0.1:8080/`。

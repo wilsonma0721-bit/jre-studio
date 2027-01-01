@@ -10,35 +10,74 @@ concurrency:
   group: refresh-and-deploy
   cancel-in-progress: false
 jobs:
+  legco:
+    name: Check Legislative Council sources
+    if: github.event_name != 'push'
+    runs-on: macos-latest
+    timeout-minutes: 5
+    continue-on-error: true
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false
+          sparse-checkout: |
+            updates
+            current
+      - name: Read public question index and ten RSS feeds
+        run: python3 -Bu updates/sync.py --legco legco.json
+      - uses: actions/upload-artifact@v7
+        with:
+          name: legco
+          path: legco.json
+          retention-days: 1
   collect:
+    needs: legco
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 32
     permissions:
       contents: write
     outputs:
-      partial: ${{ steps.update.outputs.partial }}
+      commit: ${{ steps.package.outputs.commit }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           ref: main
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         if: github.event_name != 'push'
         with:
           python-version: '3.12'
-      - name: Check sources and build snapshot
+      - uses: actions/download-artifact@v8
         if: github.event_name != 'push'
-        id: update
+        continue-on-error: true
+        with:
+          name: legco
+          path: .probe
+      - name: Check daily press releases
+        if: github.event_name != 'push'
         run: |
-          python3 -m pip install --only-binary=:all: PyMuPDF==1.26.5
-          if ! python3 -Bu press/工具/refresh.py; then
+          if ! timeout 480s python3 -Bu press/工具/refresh.py; then
             echo "::warning::Press check failed. Restoring the previous archive."
             git restore -- press
             git clean -fd -- press
-            export PRESS_FAILED=1
+            echo 'PRESS_FAILED=1' >> "$GITHUB_ENV"
           fi
-          python3 -Bu updates/sync.py
+      - name: Refresh source indexes and retry incomplete feeds
+        if: github.event_name != 'push'
+        run: python3 -Bu updates/sync.py
+      - name: Preserve government documents and build study feed
+        if: github.event_name != 'push'
+        run: |
+          python3 -m pip install --only-binary=:all: PyMuPDF==1.26.5
           python3 -Bu updates/archive.py
           python3 -Bu updates/brief.py
+      - name: Verify Markdown, monthly reading bundles, backups and course links
+        run: |
+          node --check fresh.js
+          python3 -Bu updates/check.py
       - name: Store verified changes
         if: github.event_name != 'push'
         run: |
@@ -47,16 +86,24 @@ jobs:
           git add -- press current archive
           if ! git diff --cached --quiet; then
             git commit -m "Update public sources $(TZ=Asia/Hong_Kong date '+%F %R HKT')"
-            git push origin HEAD:main
+            for pause in 0 4 12; do
+              sleep "$pause"
+              if git push origin HEAD:main; then exit 0; fi
+            done
+            exit 1
           fi
       - name: Stage web files only
-        run: python3 updates/stage.py
-      - uses: actions/upload-pages-artifact@v4
+        id: package
+        run: |
+          python3 updates/stage.py
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
           retention-days: 1
   deploy:
     needs: collect
+    if: ${{ !cancelled() && needs.collect.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 12
     permissions:
@@ -66,10 +113,22 @@ jobs:
       name: github-pages
       url: ${{ steps.publish.outputs.page_url }}
     steps:
-      - uses: actions/deploy-pages@v4
+      - uses: actions/deploy-pages@v5
         id: publish
-      - name: Notify maintainer if any source needs retry
-        if: needs.collect.outputs.partial == 'true'
-        run: |
-          echo '::error::Published the latest usable snapshot. See source status for pending retries.'
-          exit 1
+  verify:
+    name: Verify GitHub Pages and Cloudflare
+    needs: [collect,deploy]
+    if: ${{ !cancelled() && needs.deploy.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.collect.outputs.commit }}
+          persist-credentials: false
+          sparse-checkout: updates
+      - run: python3 -Bu updates/live.py "$EXPECTED"
+        env:
+          EXPECTED: ${{ needs.collect.outputs.commit }}

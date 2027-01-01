@@ -34,37 +34,42 @@ def fetch(u):
   if p.is_file():return p.read_bytes()
   raise FileNotFoundError('pending')
  buf=bytearray();total=None
- for attempt in range(2):
+ # Request bounded ranges from the audit site, where large files can time out.
+ ranged=urlsplit(u).hostname=='www.aud.gov.hk' and u.lower().endswith('.pdf')
+ stop=time.monotonic()+130
+ attempts=0
+ while time.monotonic()<stop:
+  headers={'User-Agent':'JREStudyRoom/2.0 (non-commercial study)'}
+  start=max(0,len(buf)-256)
+  if buf or ranged:headers['Range']='bytes='+str(start)+'-'+str(start+3_599_999)
+  time.sleep(.28)
   try:
-   for segment in range(80):
-    headers={'User-Agent':'JREStudyRoom/2.0 (non-commercial study)'}
-    if buf:headers['Range']='bytes='+str(len(buf))+'-'+str(len(buf)+5_999_999)
-    time.sleep(.28)
-    with urlopen(Request(u,headers=headers),timeout=42) as f:
-     if not allowed(f.url):raise ValueError('unexpected redirect')
-     if f.status==206:
-      rng=re.fullmatch(r'bytes (\\d+)-(\\d+)/(\\d+)',f.headers.get('Content-Range',''))
-      if not rng or int(rng[1])!=len(buf):raise ValueError('bad range')
-      total=int(rng[3])
-     else:
-      buf.clear()
-      total=int(f.headers.get('Content-Length','0')) or None
-     if total and total>200_000_000:raise ValueError('oversize')
-     if f.status==200 and 'Range' in headers and not total:raise ValueError('incomplete response')
-     block=f.read(6_000_000 if f.status==206 else 200_000_000)
-     if not block:raise ValueError('empty')
-     buf.extend(block)
-     if len(buf)>=200_000_000:raise ValueError('over limit')
-     if total and len(buf)<total:continue
-     if bytes(buf[:4])==b'%PDF' and b'%%EOF' not in buf[-2048:]:
-      if not total:continue
-      buf.clear();raise ValueError('incomplete PDF')
-     return bytes(buf)
-   raise ValueError('incomplete transfer')
-  except Exception as e:
-   if attempt or getattr(e,'code',0) in (403,404):raise
-   time.sleep(2)
- raise ValueError('no data')
+   with urlopen(Request(u,headers=headers),timeout=24) as f:
+    if not allowed(f.url):raise ValueError('unexpected redirect')
+    size=int(f.headers.get('Content-Length','0')) or None
+    if f.status==206:
+     match=re.fullmatch(r'bytes (\d+)-(\d+)/(\d+)',f.headers.get('Content-Range',''))
+     if not match or int(match[1])!=start or total and total!=int(match[3]):raise ValueError('range mismatch')
+     total=int(match[3]);size=int(match[2])-start+1
+    else:
+     start=0;total=size
+    if total and total>200_000_000:raise ValueError('oversize')
+    block=f.read((size or 200_000_000)+1)
+    if not block or (size and len(block)!=size) or len(block)>200_000_000:raise ValueError('incomplete transfer')
+    if f.status==206:
+     if block[:len(buf)-start]!=buf[start:] or len(block)<=len(buf)-start:raise ValueError('overlap mismatch')
+     buf[start:]=block
+    else:buf=bytearray(block)
+    if total and len(buf)<total:
+     attempts=0;continue
+    if bytes(buf[:4])==b'%PDF' and b'%%EOF' not in buf[-2048:]:
+     buf.clear();total=None;raise ValueError('incomplete PDF')
+    return bytes(buf)
+  except Exception as err:
+   attempts+=1
+   if attempts>2 or getattr(err,'code',0) in (403,404):raise
+   time.sleep(attempts)
+ raise TimeoutError('time limit per item')
 def kind(u):
  h=urlsplit(u).hostname
  if h=='www.aud.gov.hk':return 'audit'
@@ -85,6 +90,7 @@ def manifest(root):
    t=r['t']
    if '/hansard/' in r['u']:t='會議過程正式紀錄 · '+r['u'].split('/')[-1].split('#')[0]
    add(r['u'],t)
+   if r.get('summary'):add(r['summary'],t+' · 官方摘要')
  for k,t,scope,u,_ in get(root/'data/policy.json',[]):add(u,t)
  for title,summary,u in get(root/'updates/special.json',[]):
   add(u,title)
@@ -141,22 +147,31 @@ def mirror(root=ROOT):
   jdump(root/'current/manifest.json',docs)
  if len(docs)<350:raise RuntimeError('incomplete source list')
  # Revisit mutable web pages every 14 days and PDFs every 120 days, staggered.
- pending=[];owned={};n=0;defer=0
- for u,r in sorted(docs.items(),key=lambda x:(x[0] in known,x[0])):
+ pending=[];n=0;defer=0;deadline=time.monotonic()+600
+ retries={x[0] for x in get(target/'retry.json',[])}
+ checks=get(target/'last-check.json',{})
+ def priority(pair):
+  url=pair[0]
+  return (url in known,url in retries,checks.get(url,''),url)
+ for u,r in sorted(docs.items(),key=priority):
   k=kind(u);code=rid(u)
   if not PRIVATE and k not in ('policy','budget','audit'):continue
   if PRIVATE and k in ('policy','budget','audit'):continue
   if k in ('reading','press'):continue
   if k=='official' and not allowed(u):continue
   item=known.get(u,{})
-  if item and (target/item['file']).exists() and hashlib.sha256((target/item['file']).read_bytes()).hexdigest()==item['md']:
+  if item and (target/item['file']).is_file() and hashlib.sha256((target/item['file']).read_bytes()).hexdigest()==item['md']:
    if item['raw'] and not (target/(item['file'][:-3]+'.pdf')).is_file():item={}
    elif LOCAL:continue
    rate=1 if not item else (120 if item['pages'] else 14)
-   if (DAY.toordinal()+int(code[:8],16))%rate:continue
-  if not LOCAL and n>=int(os.getenv('MAX_DOCS','60')):defer+=1;continue
+   if item and u not in retries and (checks.get(u)==str(DAY) or item.get('day')==str(DAY) or (DAY.toordinal()+int(code[:8],16))%rate):continue
+  if not LOCAL and (n>=int(os.getenv('MAX_DOCS','60')) or time.monotonic()>deadline):
+   defer+=1
+   pending.append([u,'deferred'])
+   continue
   try:
-   if not LOCAL:n+=1
+   if not LOCAL:n+=1;checks[u]=str(DAY)
+   if not LOCAL:print("Checking",k,code,flush=True)
    b=fetch(u)
    if item.get('digest')==hashlib.sha256(b).hexdigest() and (target/item['file']).is_file() and hashlib.sha256((target/item['file']).read_bytes()).hexdigest()==item['md'] and (not item['raw'] or (target/(item['file'][:-3]+'.pdf')).is_file()):continue
    text,pages,raw=convert(b,u,k)
@@ -186,6 +201,7 @@ def mirror(root=ROOT):
    if not (target/v['file']).is_file():raise RuntimeError('missing archived file')
    out+=['- ['+v['t'].replace('[','［').replace(']','］')+']('+v['file']+')　[來源]('+u+')'+('　[PDF]('+v['file'][:-3]+'.pdf)' if v['raw'] else '')]
   out.append('')
+ if not LOCAL:jdump(target/'last-check.json',checks)
  jdump(ledger,known);jdump(target/'retry.json',pending)
  save(target/'README.md','\n'.join(out))
  print('Archive:',len(known),'processed:',n,'pending:',len(pending),'deferred:',defer,flush=True)
