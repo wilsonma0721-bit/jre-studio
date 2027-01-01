@@ -29,3 +29,9 @@
 政策索引於 2027 年 1 月 1 日整理，涵蓋 [2026 年施政報告](https://www.policyaddress.gov.hk/2026/tc/policy.html)、[附篇](https://www.policyaddress.gov.hk/2026/tc/supplement.html)、[2026–27 財政預算案演辭](https://www.budget.gov.hk/2026/chi/speech.html)、[審計署](https://www.aud.gov.hk/chi/pubpr_arpt/subj.htm)的主題索引、[政府一站通](https://www.gov.hk/tc/residents/government/publication/consultation/archives.htm)的部分諮詢項目，以及各課專題資料。索引一項可對應一組段落、一頁或一個來源。標籤由關鍵詞初選。課程逐項連回政府部門、立法會、統計及媒體原文。報章只提供摘要和連結，部分原文可能設閱讀限制。收錄日期後的變更請核實原頁。
 
 公報資料來自香港特別行政區政府新聞處經 [DATA.GOV.HK](https://data.gov.hk/tc-data/dataset/hk-isd-gnmis-gnmis) 提供的中英新聞公報 RSS 及歷史存檔。香港特區政府及有關機構為原資料的知識產權擁有人。請參閱[資料使用條款](https://data.gov.hk/tc/terms-and-conditions)。本庫將 2026 年其中 989 份雙語稿按官方連結配對，轉為純文字並加上研習標籤。附件、表格及修訂以原文為準。研習題、案例改寫及解題建議均獨立編寫。英文模擬城市、統計及政策提議均為虛構。
+
+## 怎樣辨認更新成功
+
+每輪先由一台 GitHub 執行機核對立法會質詢及十組 RSS，資料不全才由另一台重試。立法會質詢接口若沒有送出完整憑證鏈，客戶端可使用[香港郵政簽發的中繼憑證](https://www1.ecert.gov.hk/root/ecert_ssl_ca_3-17.crt)，仍須由系統信任的根憑證驗證。
+
+來源暫時無法讀取會在「時事 → 查看更新與備份」與 GitHub Actions 摘要中提示，並保留上次完整核對時間。採集、發布、兩站驗證分開顯示。每次執行檢查所有已收錄的公報與備份校驗值、月份快取和練習引用。完整性檢查失敗會停止發布。發布後會讀取兩個網址的版本號、公報統計及時事索引，等待短暫快取更新。如驗證過後兩站仍不一致，驗證工作會報錯。

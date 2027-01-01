@@ -7,6 +7,7 @@ from concurrent.futures import ThreadPoolExecutor
 import datetime as dt
 import hashlib,html,io,json,os,re,sys,time,zipfile
 import xml.etree.ElementTree as ET
+import ssl,subprocess
 
 BASE=Path(__file__).resolve().parents[1]
 OUT=BASE/'current'
@@ -82,7 +83,7 @@ def press(meta):
   r=record(0,d,zh or en,u or v,kind,zh or en,id_)
   r.update(et=en,e=v,reader=url+'?id='+id_)
   rows.append(r)
- if not rows:raise ValueError('empty press feed')
+ if not rows or len(rows)!=len(data['items']) or st['count']<len(rows):raise ValueError('incomplete press feed')
  meta['feed']=st
  stale=bool(os.getenv('PRESS_FAILED')) or (dt.datetime.now(HK)-dt.datetime.fromisoformat(st['checked'])).total_seconds()>32*3600
  return rows,(['waiting for press archive'] if stale or st.get('missing') else []),str(st['count'])+' 份已歸檔 · 公報庫核對 '+st['checked'][:16].replace('T',' ')
@@ -168,6 +169,30 @@ def audit(meta):
  meta['number']=ids[0]
  return rows,[],'第 '+str(ids[0])+' 號報告書'
 FEEDS=['ccounmtg','cfc','cbriefs','cpanels','cresearch_publications','cbc','cpac','chc','cpolicy_pulse','cbills']
+def read_questions(url):
+ # The API can omit its intermediate certificate. The macOS system TLS client
+ # can obtain missing intermediates on certificate rotation. Always verify HTTPS.
+ if urlsplit(url).hostname!='app.legco.gov.hk' or not valid(url):raise ValueError('invalid question endpoint')
+ if sys.platform=='darwin':
+  try:
+   b=subprocess.run(['/usr/bin/curl','-q','--fail','--silent','--show-error',
+      '--proto','=https','--max-time','12','--max-filesize','32000000',
+      '-A','JREStudyRoom/2.0 (educational public archive)',url],
+      capture_output=True,check=True,timeout=14).stdout
+   if b and len(b)<32000001 and b.lstrip().startswith(b'{'):return b
+  except (OSError,subprocess.SubprocessError) as exc:print('Trying verified Python TLS for questions:',type(exc).__name__)
+ # Issuer of *.legco.gov.hk from https://www1.ecert.gov.hk/root/ecert_ssl_ca_3-17.crt
+ # Require a complete chain to a root already trusted by the operating system.
+ ctx=ssl.create_default_context()
+ ctx.verify_flags &= ~getattr(ssl,'VERIFY_X509_PARTIAL_CHAIN',0)
+ ctx.load_verify_locations(cafile=str(BASE/'updates/hongkong-post-intermediate.pem'))
+ req=Request(url,headers={'User-Agent':'JREStudyRoom/2.0 (educational public archive)'})
+ with urlopen(req,timeout=10,context=ctx) as resp:
+  if not valid(resp.url):raise ValueError('unexpected API redirect')
+  b=resp.read(32000001)
+  if not b or len(b)>32000000:raise ValueError('question data size')
+  return b
+
 def legco(meta):
  # OData and RSS sometimes fail simultaneously. Limit a full round to about a minute.
  started=time.monotonic()
@@ -181,7 +206,8 @@ def legco(meta):
  try:
   for skip in range(0,6000,500):
    url=META+'Questions?'+urlencode({'$filter':"MeetingDate ge datetime'"+str(start)+"T00:00:00' and HansardType eq 'Chinese'",'$top':500,'$skip':skip,'$orderby':'MeetingDate desc,RundownID desc'})
-   data=json.loads(request(url))['value']
+   if time.monotonic()-started>=45:raise TimeoutError('question feed time budget')
+   data=json.loads(read_questions(url))['value']
    for r in data:
     t=clean(r['Subject']);u=r['HansardFileURL']
     if not valid(u) or not t:continue
@@ -238,7 +264,9 @@ def synced_legco(meta):
   return rows,[],backup['note']
  try:
   extra,issues,note=legco(meta)
-  return rows+extra,issues,note
+  # If one machine recovered the exact feeds missed by the other, use both.
+  bad={e.split(':')[0].split()[0] for e in backup['errors']}
+  return rows+extra,[e for e in issues if e.split(':')[0].split()[0] in bad],note
  except Exception:return rows,backup['errors'],backup['note']
 
 def run():

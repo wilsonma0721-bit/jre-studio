@@ -12,7 +12,7 @@ function data(key){
  return pending[key]??=fetch('./current/'+key+'.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error();return r.json()}).catch(e=>{delete pending[key];throw e})
 }
 function links(r){
- return `<div class="flex sourceBtns">${r.k===0?link('./press/?id='+r.id,'公報庫中英對照'):''}${link(r.u,'官方原文')}${r.e&&r.e!==r.u?link(r.e,'English'):''}</div>`
+ return `<div class="flex sourceBtns">${r.k===0?link('./press/?id='+r.id,'公報庫中英對照'):''}${link(r.u,'官方原文')}${r.k===3&&r.summary?.startsWith('https://www.aud.gov.hk/pdf_ca/')?link(r.summary,'官方摘要'):''}${r.e&&r.e!==r.u?link(r.e,'English'):''}</div>`
 }
 function attach(){
  if(!paths)return
