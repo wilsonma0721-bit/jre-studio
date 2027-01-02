@@ -78,6 +78,8 @@ jobs:
         run: |
           node --check fresh.js
           node --check cases.js
+          node --check studio.js
+          node --check writer-tools.js
           python3 -B updates/test_refresh.py
           python3 -Bu updates/check.py
       - name: Store verified changes

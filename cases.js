@@ -43,6 +43,7 @@ const art=`<svg viewBox="0 0 370 240" aria-hidden="true" fill="none">
  <path d="M171 189l-3-26 39-124 17 5-39 124z" fill="#efa577" stroke="#19484a" stroke-width="2"/><path d="M168 163l17 5m-13 8 6 2m24-126 17 5" stroke="#19484a" stroke-width="3"/></svg>`
 const languages={en:'英文個案',zh:'中文論述'}
 const views={task:'題目作答',guide:'拆題取材',model:'範文細讀',review:'對照改寫'}
+window.caseNames=[{"en": "暴雨預警與社區支援", "zh": "青年宿舍與配對儲蓄"}, {"en": "圖書館夜間取書", "zh": "公眾泳池的預約名額"}, {"en": "學生交通津貼審批", "zh": "渡輪碼頭的商業用途"}, {"en": "夜間接駁巴士", "zh": "學前康復服務的輪候資訊"}, {"en": "河道改善與工程取捨", "zh": "廢電器回收與巡查"}, {"en": "投訴處理與績效獎金", "zh": "樹木巡查與風險公開"}]
 let sets,pending,filter='全部',num=0,lang='en',view='task'
 const keyFor=(n,l)=>'C'+n+l
 const id=()=>keyFor(num,lang)
@@ -54,7 +55,7 @@ const topic=(n,l)=>sets[n-1][l].topic
 const levels=['全部','入門','進階','挑戰','有記錄']
 function slot(n,l){
  const k=keyFor(n,l),s=progress(k)
- return `<div class="row c-slot"><div><small>${languages[l]}${s?'　·　'+s:''}</small><strong>${esc(topic(n,l))}</strong></div><div class="flex">${btn('讀範文',route(n,l,'model'),'link')}${btn(S.draft[k]?.trim()?'續寫 →':'做題 →',route(n,l),'plain sm')}</div></div>`
+ return `<div class="row c-slot"><div><small>${languages[l]}${s?'　·　'+s:''}</small><strong>${esc(topic(n,l))}</strong></div><div class="flex">${btn('讀範文',route(n,l,'model'),'link')}${btn(S.done[k]?'覆盤 →':S.draft[k]?.trim()?'續寫 →':'做題 →',route(n,l,S.done[k]?'review':'task'),'plain sm')}</div></div>`
 }
 function shelf(){
  const rows=sets.map(({skill,level,focus},i)=>{
@@ -64,9 +65,11 @@ function shelf(){
  }).join('')
  const done=sets.reduce((s,_,i)=>s+['en','zh'].filter(l=>S.done[keyFor(i+1,l)]).length,0)
  const next=sets.findIndex((_,i)=>!S.done[keyFor(i+1,'en')]||!S.done[keyFor(i+1,'zh')])+1||1
+ const recent=Studio.drafts().find(k=>k.startsWith('C')&&!S.done[k])
+ const start=recent?btn('續寫第 '+pad(+recent[1])+' 套'+(recent.endsWith('en')?'英文':'中文')+' →',route(+recent[1],recent.slice(2))):btn('進入第 '+pad(next)+' 套 →',route(next,S.done[keyFor(next,'en')]?'zh':'en'))
  return `<div class="c-hero">${art}<article><div class="eyebrow">JRE　／　模擬試卷　·　已覆盤 ${done} / ${sets.length*2} 題</div>
  <h1>個案分析與政策寫作</h1><p>每套一題英文、一題中文，附完整範文和逐段批註。先用 15 分鐘寫一段，或開啟 180 分鐘計時，一口氣完成兩題。</p>
- <div class="flex">${btn('進入第 '+pad(next)+' 套 →',route(next,S.done[keyFor(next,'en')]?'zh':'en'))}${btn('每週三小時怎樣用','caseHelp()','plain')}</div></article></div>
+ <div class="flex">${start}${btn('每週三小時怎樣用','caseHelp()','plain')}</div></article></div>
  <div class="tabs">${levels.map((v,i)=>btn(v,`caseFilter(${i})`,filter===v?'sel':'')).join('')}</div>
  <div class="c-shelf">${rows||'<p class="sub">未有練習記錄。選「全部」開始第一題，草稿會保留在這個瀏覽器。</p>'}</div>
  <p class="sub c-bottom">全部為自擬練習。英文個案和數據屬虛構，中文題配有香港政府資料供練習取材。範文展示一種可辯護的立場，篇幅和分段由研習室自訂。　${link('https://www.csb.gov.hk/tc_chi/recruit/exammat/353.html','官方考試說明')}</p>`
@@ -108,7 +111,7 @@ function task(q){
  <small>自動儲存在此瀏覽器。切換中英文不會重設計時。${S.notes['first'+k]?'已保留一份初稿。':''}</small></aside></div>`
 }
 window.caseType=value=>{
- S.draft[id()]=value
+ S.draft[id()]=value;Studio.changed(id())
  if(S.done[id()])delete S.done[id()]
  saved()
  $('caseCount').textContent=count(value,lang)
@@ -208,7 +211,7 @@ window.caseSave=full=>{
 function detail(){
  const q=current()
  return `<section class="c-content">
- <div class="c-top"><div class="row"><div class="flex">${btn('← 全部題庫','openPaper(0)','link')}<small>第 ${pad(num)} 套　·　${esc(sets[num-1].level)}</small></div>
+ <div class="c-top"><div class="row"><div class="flex">${btn('← 返回題庫','Studio.backToList()','link')}<small>第 ${pad(num)} 套　·　${esc(sets[num-1].level)}</small></div>
  <div class="tabs">${Object.entries(languages).map(([l,label])=>btn(label,route(num,l,'task'),lang===l?'sel':'')).join('')}</div></div>
  <h1>${esc(q.topic)}</h1></div>
  <div class="c-nav">${Object.entries(views).map(([k,name])=>btn(name,to(k),view===k?'current':'')).join('')}</div>
@@ -227,31 +230,25 @@ window.caseShelf=()=>{
  return num?detail():shelf()
 }
 window.openPaper=(n,l='en',v='task')=>{
- if(!n)filter='全部'
+
  const h=n?`#cases/${n}/${l}/${v}`:'#cases'
- if(location.hash!==h)history.pushState(null,'',h)
- go('cases')
+ go('cases',w,mode,mock,h)
+}
+window.studyCases=()=>{
+ if(sets)return Promise.resolve(sets)
+ if(!pending)pending=fetch('./data/cases.json').then(res=>{if(!res.ok)throw Error();return res.json()}).then(data=>{
+  if(!Array.isArray(data)||!data.length)throw Error()
+  return sets=data
+ }).finally(()=>{pending=null})
+ return pending
 }
 window.mountCases=()=>{
- if(page!=='cases'){
-  if(location.hash.startsWith('#cases'))history.replaceState(null,'',location.pathname+location.search)
-  return
- }
- if(!location.hash.startsWith('#cases'))history.replaceState(null,'','#cases')
- if(sets||pending)return
- pending=fetch('./data/cases.json').then(res=>{if(!res.ok)throw Error();return res.json()}).then(data=>{
-  if(!Array.isArray(data)||!data.length)throw Error()
-  sets=data
-  if(page==='cases')render()
+ if(page!=='cases'||sets)return
+ const waiting=$('caseWait')
+ window.studyCases().then(()=>{
+  if(waiting&&$('caseWait')===waiting)render()
  }).catch(()=>{
-  sets=null
-  if($('caseWait'))$('caseWait').innerHTML='暫時未能打開題庫。　'+btn('重試','mountCases()','plain sm')
- }).finally(()=>{pending=null})
+  if(waiting&&$('caseWait')===waiting)waiting.innerHTML='暫時未能打開題庫。　'+btn('重試','mountCases()','plain sm')
+ })
 }
-function routeChange(){
- if(location.hash.startsWith('#cases'))go('cases')
- else if(page==='cases')go(location.hash==='#fresh'?'fresh':'home')
-}
-window.addEventListener('hashchange',routeChange)
-routeChange()
 })()
